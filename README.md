@@ -26,7 +26,8 @@ Bản này thêm phần đọc Codex, Antigravity, OpenCode, màn chọn công c
 
 ## Cài đặt
 
-Cần Node 18 trở lên (`node --version`).
+Cần Node 22.5 trở lên (`node --version`), không cần cài thêm gói nào.
+Node 18 vẫn chạy được Claude Code và Codex, nhưng Antigravity và OpenCode lưu lịch sử bằng SQLite nên cần `node:sqlite` của Node 22.5+; với Node cũ hơn, hai công cụ này sẽ bị bỏ qua.
 
 ```bash
 git clone https://github.com/phananhtuan09/ai-wrapped ~/.claude/skills/ai-wrapped
@@ -45,6 +46,15 @@ Hoặc chạy trực tiếp:
 ```bash
 node ~/.claude/skills/ai-wrapped/scripts/wrapped.mjs
 ```
+
+Script tự dò lịch sử của cả bốn công cụ trên máy:
+
+- Công cụ nào không có lịch sử, hoặc không có prompt nào trong năm, thì không hiện.
+- Có từ hai công cụ trở lên thì trang mở ở màn chọn, kèm câu chuyện "Tất cả công cụ".
+- Chỉ có một công cụ thì vào thẳng câu chuyện của công cụ đó.
+- Không có công cụ nào thì script dừng và báo chưa có gì để tổng kết.
+
+Log trong terminal ghi rõ công cụ nào được đọc và công cụ nào bị bỏ qua vì sao.
 
 Tuỳ chọn: `--year 2025`, `--name Alex`, `--chat <file export claude.ai>`, `--out <thư mục>`, `--no-open`.
 

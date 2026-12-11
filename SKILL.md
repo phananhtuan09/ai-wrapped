@@ -24,6 +24,7 @@ It reads two sources:
    ```
 
    If it's missing, tell them to install Node LTS from nodejs.org and stop.
+   Node 18+ reads Claude Code and Codex; Antigravity and OpenCode need Node 22.5+ (`node:sqlite`). On older Node, tell them those two will be skipped.
 
 2. Work out whether there's a chat export to include:
    - If they gave a path to a claude.ai export (a `.zip`, the unzipped folder, or `conversations.json`), pass it with `--chat`.
