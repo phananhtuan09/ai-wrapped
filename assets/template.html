@@ -39,6 +39,9 @@ body{display:grid;place-items:center;transition:background .8s ease}
 .slide{position:absolute;inset:0;padding:17cqw 8cqw 9cqw;display:flex;flex-direction:column;overflow:clip;opacity:0;pointer-events:none;transition:opacity .45s ease}
 .slide.active{opacity:1;pointer-events:auto}
 .slide .shapes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+/* Worlds share fixed furniture (rules, borders, slip) across slides: the leaving slide stays opaque under the arriving one, so the furniture never dips mid-crossfade. */
+:is(.w-codex,.w-antigravity,.w-opencode) .slide{transition:opacity .5s cubic-bezier(.16,1,.3,1) .5s}
+:is(.w-codex,.w-antigravity,.w-opencode) .slide.active{z-index:1;transition-delay:0s}
 .slide .content{position:relative;z-index:2;display:flex;flex-direction:column;height:100%}
 .a{opacity:0}
 .active .a{animation:rise .9s cubic-bezier(.2,.9,.2,1) both;animation-delay:var(--d,0s)}
@@ -248,8 +251,6 @@ body{display:grid;place-items:center;transition:background .8s ease}
 .w-antigravity .ag-waves path{fill:none;stroke:currentColor;stroke-width:1.6;vector-effect:non-scaling-stroke}
 .w-antigravity .active .ag-post{animation:cancel .5s cubic-bezier(.3,1.5,.5,1) .5s both}
 @keyframes cancel{from{opacity:0;transform:rotate(var(--r)) scale(1.6)}to{opacity:.82;transform:rotate(var(--r))}}
-.w-antigravity .slide.active{animation:unfold .8s cubic-bezier(.2,.9,.2,1) both}
-@keyframes unfold{from{clip-path:inset(0 0 66.6% 0)}50%{clip-path:inset(0 0 33.3% 0)}to{clip-path:inset(0)}}
 .w-antigravity .tile{border-radius:0;border:1.6cqw solid #F7F8FA;outline:1.3cqw dotted var(--bg);outline-offset:-1cqw;padding:3cqw;box-shadow:0 .6cqw 1.6cqw rgba(29,36,51,.18)}
 .w-antigravity .tile b{font-weight:900;font-variation-settings:"wdth" 112}
 .w-antigravity .tile em{font-family:var(--mono)}
@@ -426,11 +427,12 @@ body{display:grid;place-items:center;transition:background .8s ease}
 @media (prefers-reduced-motion:reduce){
   .active .a,.active .pop,.active .slideL,.active .fade,.active .cal i,.active .heat i,.active .books i{animation:fadein .4s ease both!important;animation-delay:0s!important}
   .shape,.aura i,.ring,.dots i.me,.term .cur{animation:none!important}
-  .w-antigravity .slide.active,.w-opencode .active .oc-lamp,.w-antigravity .active .ag-post,.w-opencode .active .oc-slip em.new{animation:none!important}
+  .w-opencode .active .oc-lamp,.w-antigravity .active .ag-post,.w-opencode .active .oc-slip em.new{animation:none!important}
   .w-opencode .oc-lamp{display:none}
   .w-codex .active .cx-ink path{animation:none;stroke-dashoffset:0}
   .barrow .fill{transition:none}
   .slide{transition-duration:.2s}
+  :is(.w-codex,.w-antigravity,.w-opencode) .slide{transition-duration:.2s;transition-delay:.2s}
 }
 </style>
 </head>
