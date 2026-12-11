@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="vi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Claude Wrapped</title>
-<link rel="icon" href="__AIS_LOGO_DARK__">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23161412'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23E2653A'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=JetBrains+Mono:wght@400;700&family=Barlow+Condensed:wght@500;600;700;800&family=Archivo:wdth,wght@62..125,400..900&family=Cousine:wght@400;700&family=Big+Shoulders+Display:wght@500..900&family=Chivo+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --cream:#F3EEE3; --ink:#161412; --orange:#E2653A; --lime:#C8F43A; --violet:#6C4BFF; --pink:#FF7AB8;
@@ -117,9 +117,7 @@ body{display:grid;place-items:center;transition:background .8s ease}
 .actions{display:flex;gap:2.4cqw;position:relative;z-index:35}
 .actions button{all:unset;cursor:pointer;flex:1;text-align:center;padding:3.2cqw 2cqw;border-radius:99cqw;font-weight:800;font-size:3.7cqw;white-space:nowrap;background:#fff;color:var(--ink)}
 .actions button.ghost{background:transparent;color:#fff;border:.5cqw solid rgba(255,255,255,.6)}
-.presented{display:flex;align-items:center;justify-content:center;gap:2.4cqw;margin-top:3.6cqw;font:700 2.6cqw/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.9}
-.presented img{height:6.2cqw;width:auto}
-.unofficial{text-align:center;margin-top:1.6cqw;font:500 2.1cqw/1.3 var(--mono);opacity:.45}
+.unofficial{text-align:center;margin-top:3cqw;font:500 2.3cqw/1.4 var(--mono);opacity:.72}
 .start{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:3cqw;padding:4.4cqw 8cqw;border-radius:99cqw;background:var(--ink);color:var(--cream);font-weight:800;font-size:5.4cqw;position:relative;z-index:35}
 .start svg{width:5cqw;height:5cqw;fill:currentColor}
 .traits{display:grid;gap:2.2cqw}.trait{display:grid;grid-template-columns:24cqw 1fr 9cqw;align-items:center;gap:2.4cqw;font:700 2.8cqw/1 var(--mono);text-transform:uppercase}.trait span:last-child{text-align:right}.tm{position:relative;height:2.4cqw;border-radius:2cqw;background:rgba(255,255,255,.28);overflow:hidden}.tm i{position:absolute;left:0;top:0;bottom:0;border-radius:2cqw;background:#fff}
@@ -136,6 +134,222 @@ body{display:grid;place-items:center;transition:background .8s ease}
 .paused-ind{position:absolute;inset:0;display:none;place-items:center;z-index:45;pointer-events:none}
 .paused .paused-ind{display:grid}
 .paused-ind span{background:rgba(0,0,0,.55);color:#fff;font:700 3cqw/1 var(--mono);padding:3cqw 5cqw;border-radius:99cqw;letter-spacing:.1em}
+/* ---------- picker ---------- */
+.picking .tapzone{display:none}
+.picks{display:flex;flex-direction:column;gap:2.2cqw}
+.pickslide .h1{font-size:11cqw}
+.pick{display:grid;grid-template-columns:11cqw 1fr 6cqw;align-items:center;gap:3.4cqw;padding:2.6cqw 4cqw;border-radius:3.6cqw;text-decoration:none;position:relative;z-index:35;transition:transform .25s cubic-bezier(.2,.9,.2,1),box-shadow .25s}
+.pick:hover,.pick:focus-visible{transform:translateX(1.6cqw);box-shadow:0 1.4cqw 4cqw rgba(0,0,0,.35)}
+.pick:focus-visible{outline:.7cqw solid #C8F43A;outline-offset:.8cqw}
+.pick .art svg{width:11cqw;height:11cqw;display:block}
+.pick .nm b{display:block;font-weight:800;font-size:6.4cqw;line-height:1;letter-spacing:-.02em}
+.pick .nm small{display:block;font:500 2.9cqw/1.3 var(--mono);opacity:.8;margin-top:1.2cqw}
+.pick .go{width:6cqw;height:6cqw}
+::selection{background:#E2653A;color:#161412}
+
+/* ---------- world: Codex, the tournament scoresheet ---------- */
+.w-codex{--display:"Barlow Condensed","Arial Narrow",sans-serif;--mono:"Barlow Condensed","Arial Narrow",sans-serif;--hand:"Barlow Condensed","Arial Narrow",sans-serif;--pen:#2A3F8F}
+.w-codex ::selection{background:#B3261E;color:#F6ECD6}
+.w-codex .stage{border-radius:3px}
+.w-codex .kicker{display:none}
+.w-codex .slide{padding-left:19cqw;padding-bottom:12cqw}
+.w-codex .s-persona .body{font-size:4.3cqw;line-height:1.25}.w-codex .s-persona .traits{gap:1.6cqw}
+.w-codex .h1,.w-codex .h2{font-weight:700;letter-spacing:-.01em;line-height:1;font-variation-settings:normal}
+.w-codex .h1{font-size:12.4cqw}.w-codex .h2{font-size:9cqw}
+.w-codex .h3{font-weight:600;font-size:6.2cqw;line-height:1.08}
+.w-codex .body{font-weight:500;font-size:4.9cqw}
+.w-codex .small,.w-codex .foot{font-weight:600;letter-spacing:.02em}
+.w-codex .big,.w-codex .tile b,.w-codex .row .n,.w-codex .code b,.w-codex .opt span:first-child{font-family:var(--hand);font-weight:800;letter-spacing:-.01em;font-variation-settings:normal}
+.w-codex .big{line-height:.9}
+.w-codex .t-cream .big,.w-codex .t-pink .big,.w-codex .t-lime .big,.w-codex .t-sky .big,.w-codex .t-sun .big{color:var(--pen)}
+.w-codex .cx-sheet{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0 calc(9cqw - 1px),color-mix(in srgb,currentColor 16%,transparent) calc(9cqw - 1px) 9cqw);background-position:0 1.4cqw}
+.w-codex .cx-col{position:absolute;top:0;bottom:0;left:0;width:14cqw;border-right:.35cqw solid color-mix(in srgb,currentColor 45%,transparent);display:flex;flex-direction:column;align-items:center;padding-top:15.6cqw;font:600 3cqw/9cqw var(--mono);opacity:.9}
+.w-codex .cx-col b{font:800 6.4cqw/9cqw var(--hand);color:var(--ac)}
+.w-codex .cx-col span{opacity:.45}
+.w-codex .cx-ink{position:absolute;left:0;bottom:1.2cqw;width:100cqw;height:8cqw;pointer-events:none;overflow:visible;z-index:3}
+.w-codex .cx-ink path{fill:none;stroke:var(--pen);stroke-width:.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:.85}
+.w-codex .t-ink .cx-ink path,.w-codex .t-night .cx-ink path,.w-codex .t-violet .cx-ink path,.w-codex .t-forest .cx-ink path,.w-codex .t-orange .cx-ink path{stroke:#C9D8E6}
+.w-codex .active .cx-ink path{animation:ink 1.6s cubic-bezier(.3,.7,.2,1) .2s forwards}
+@keyframes ink{to{stroke-dashoffset:0}}
+.w-codex .tile{border-radius:0;background:transparent!important;color:inherit!important;border:.4cqw solid currentColor;padding:3cqw}
+.w-codex .tile b{font-size:11cqw!important;color:var(--pen)}
+.w-codex .t-ink .tile b,.w-codex .t-orange .tile b,.w-codex .t-violet .tile b,.w-codex .t-night .tile b{color:var(--ac)}
+.w-codex .tile span{font-weight:600;font-size:3.7cqw}
+.w-codex .tiles{gap:0}.w-codex .tiles .tile{margin:0 -.2cqw -.4cqw 0}
+.w-codex .barrow .track{height:5cqw;border-radius:0;background:transparent!important;border-bottom:.35cqw solid color-mix(in srgb,currentColor 40%,transparent)}
+.w-codex .barrow .fill{border-radius:0;background:repeating-linear-gradient(-55deg,currentColor 0 .45cqw,transparent .45cqw 1.3cqw)!important;color:var(--pen)}
+.w-codex .t-ink .barrow .fill,.w-codex .t-night .barrow .fill{color:#F1DC8A}
+.w-codex .barrow .fill[data-w]:first-child{}
+.w-codex .barrow .lab{font-weight:700;font-size:4.6cqw}
+.w-codex .barrow{grid-template-columns:26cqw 1fr 11cqw}
+.w-codex .row .t b{font-weight:700;font-size:6cqw}
+.w-codex .row .n{font-size:8cqw;color:var(--ac)}
+.w-codex .hero1{border-radius:0;background:transparent!important;color:inherit!important;border:.45cqw solid currentColor}
+.w-codex .hero1 .disc{background:transparent!important;color:var(--ac)!important;border:.7cqw solid var(--ac);font-family:var(--hand);font-weight:800;width:18cqw;height:18cqw;font-size:10cqw}
+.w-codex .opt{border-radius:0;border-width:.4cqw;font-size:7cqw;padding:3.6cqw 4.6cqw}
+.w-codex .opt.right{background:transparent;color:inherit;border-color:#B3261E;box-shadow:inset 0 0 0 .5cqw #B3261E}
+.w-codex .opt .mark{font-family:var(--hand);font-weight:800;color:#F1DC8A;font-size:9cqw}
+.w-codex .start{border-radius:0;background:transparent;color:var(--fg);border:.5cqw solid currentColor;font-weight:700;font-size:6.4cqw;padding:3.6cqw 6cqw}
+.w-codex .start:hover{background:#1C1A17;color:#EFE6CF}
+.w-codex .start svg{display:none}
+.w-codex .start::before{content:"1.";font:800 6.4cqw/1 var(--hand);color:#B3261E}
+.w-codex .term{border-radius:0;background:transparent;color:inherit;box-shadow:none;border:.4cqw dashed color-mix(in srgb,currentColor 60%,transparent)}
+.w-codex .term .top{display:none}
+.w-codex .term pre{font:600 5.4cqw/1.4 var(--hand);color:#C9D8E6;min-height:24cqw}
+.w-codex .term pre span:first-child{display:none}
+.w-codex .cal i,.w-codex .heat i{border-radius:0}
+.w-codex .books i{border-radius:0}
+.w-codex .books{border-bottom-width:.5cqw}
+.w-codex .code div{border-radius:0;background:transparent;backdrop-filter:none;border:.4cqw solid currentColor}
+.w-codex .aura{display:none}
+.w-codex .s-persona .content{text-shadow:none!important;color:inherit!important}
+.w-codex .tm{border-radius:0;background:color-mix(in srgb,currentColor 22%,transparent)}.w-codex .tm i{border-radius:0;background:var(--ac)}
+.w-codex .swatches button{border-radius:0}
+.w-codex .actions button{border-radius:0;font-weight:700;font-size:4.4cqw}
+.w-codex .ring text{font-family:var(--display)}
+.w-codex .s-cover .ring,.w-codex .s-summary .cx-col,.w-codex .s-summary .cx-ink{display:none}
+.w-codex .s-summary,.w-codex .s-cover{padding-left:8cqw}
+.w-codex .s-cover .cx-col{display:none}
+.w-codex .cx-form{position:absolute;left:8cqw;right:8cqw;top:6cqw;display:grid;grid-template-columns:2.2fr .6fr 1.3fr 1.3fr;border:.4cqw solid #1C1A17;z-index:3;pointer-events:none}
+.w-codex .cx-form span{padding:1.2cqw 1.8cqw 1.4cqw;border-left:.3cqw solid #1C1A17;font:700 4cqw/1.1 var(--hand);color:var(--pen);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.w-codex .cx-form span:first-child{border-left:0}
+.w-codex .cx-form small{display:block;font:700 2.2cqw/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#1C1A17}
+.w-codex .s-cover{padding-top:26cqw}
+
+/* ---------- world: Antigravity, the aerogramme ---------- */
+.w-antigravity{--display:"Archivo","Arial",sans-serif;--mono:"Cousine",ui-monospace,monospace}
+.w-antigravity ::selection{background:#24418F;color:#F7F8FA}
+.w-antigravity .stage{border-radius:4px}
+.w-antigravity .kicker{display:none}
+.w-antigravity .slide{padding:19cqw 10cqw 19cqw}
+.w-antigravity .s-cover,.w-antigravity .s-summary{padding-bottom:10cqw}
+.w-antigravity .h1,.w-antigravity .h2,.w-antigravity .big{font-variation-settings:"wdth" 112;font-stretch:112%}
+.w-antigravity .h1{font-weight:800;font-size:10.6cqw;letter-spacing:-.025em;line-height:.98}
+.w-antigravity .h2{font-weight:800;font-size:7.8cqw;letter-spacing:-.02em;line-height:1.02}
+.w-antigravity .h3{font-weight:600;font-size:5.6cqw;line-height:1.12}
+.w-antigravity .big{font-weight:900;letter-spacing:-.03em;font-variation-settings:"wdth" 78;font-stretch:78%}
+.w-antigravity .s-cover .h1{font-size:13.5cqw!important}
+.w-antigravity .s-model .big{font-size:15cqw!important}
+.w-antigravity .body{font-weight:500}
+.w-antigravity .bars{top:5cqw;left:7cqw;right:7cqw}.w-antigravity .chrome{top:7.6cqw;left:7cqw;right:7cqw}
+.w-antigravity .ag-chev{position:absolute;inset:0;pointer-events:none;z-index:4;padding:2.4cqw;background:repeating-linear-gradient(-45deg,#C8312B 0 4cqw,transparent 4cqw 6cqw,#24418F 6cqw 10cqw,transparent 10cqw 12cqw);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.w-antigravity .ag-fold{position:absolute;inset:0;pointer-events:none}
+.w-antigravity .ag-fold i{position:absolute;left:2.4cqw;right:2.4cqw;border-top:.3cqw dashed color-mix(in srgb,currentColor 28%,transparent)}
+.w-antigravity .ag-fold i:first-child{top:33.3%}.w-antigravity .ag-fold i:last-child{top:66.6%}
+.w-antigravity .ag-post{position:absolute;right:5cqw;bottom:4cqw;width:15cqw;height:15cqw;transform:rotate(var(--r));pointer-events:none;z-index:3;opacity:.82}
+.w-antigravity .ag-post circle{fill:none;stroke:currentColor;stroke-width:2}
+.w-antigravity .ag-post text{fill:currentColor;text-anchor:middle;font-family:var(--mono)}
+.w-antigravity .ag-post .ring{font-size:8.6px;font-weight:700;letter-spacing:.6px;text-anchor:start}
+.w-antigravity .ag-post .lab{font-size:9px;font-weight:700;letter-spacing:1.5px}
+.w-antigravity .ag-post .num{font:900 26px var(--display);font-stretch:112%}
+.w-antigravity .ag-post .dte{font-size:7px;font-weight:700}
+.w-antigravity .ag-waves{position:absolute;right:20cqw;bottom:6.6cqw;width:30cqw;height:5cqw;pointer-events:none;opacity:.5;z-index:3}
+.w-antigravity .ag-waves path{fill:none;stroke:currentColor;stroke-width:1.6;vector-effect:non-scaling-stroke}
+.w-antigravity .active .ag-post{animation:cancel .5s cubic-bezier(.3,1.5,.5,1) .5s both}
+@keyframes cancel{from{opacity:0;transform:rotate(var(--r)) scale(1.6)}to{opacity:.82;transform:rotate(var(--r))}}
+.w-antigravity .slide.active{animation:unfold .8s cubic-bezier(.2,.9,.2,1) both}
+@keyframes unfold{from{clip-path:inset(0 0 66.6% 0)}50%{clip-path:inset(0 0 33.3% 0)}to{clip-path:inset(0)}}
+.w-antigravity .tile{border-radius:0;border:1.6cqw solid #F7F8FA;outline:1.3cqw dotted var(--bg);outline-offset:-1cqw;padding:3cqw;box-shadow:0 .6cqw 1.6cqw rgba(29,36,51,.18)}
+.w-antigravity .tile b{font-weight:900;font-variation-settings:"wdth" 112}
+.w-antigravity .tile em{font-family:var(--mono)}
+.w-antigravity .barrow .track{border-radius:0;height:5cqw}
+.w-antigravity .barrow .fill{border-radius:0;background:repeating-linear-gradient(-45deg,#C8312B 0 2cqw,#F7F8FA 2cqw 3cqw,#24418F 3cqw 5cqw,#F7F8FA 5cqw 6cqw)!important}
+.w-antigravity .t-ink .barrow .fill,.w-antigravity .t-night .barrow .fill{background:repeating-linear-gradient(-45deg,#E8655E 0 2cqw,transparent 2cqw 3cqw,#F7F8FA 3cqw 5cqw,transparent 5cqw 6cqw)!important}
+.w-antigravity .barrow .lab{font-weight:700}
+.w-antigravity .hero1{border-radius:0;border:1.4cqw solid #F7F8FA;outline:1.1cqw dotted var(--bg);outline-offset:-.9cqw}
+.w-antigravity .hero1 .disc{border-radius:50%;background:transparent!important;color:inherit!important;border:.5cqw solid currentColor;font-variation-settings:"wdth" 112}
+.w-antigravity .row .n{font-variation-settings:"wdth" 112;font-weight:900}
+.w-antigravity .opt{border-radius:0;border-width:.5cqw}
+.w-antigravity .opt.right{background:#24418F;color:#F7F8FA;border-color:#24418F}
+.w-antigravity .start{border-radius:0;background:#C8312B;color:#F7F8FA;font-variation-settings:"wdth" 112;letter-spacing:.02em}
+.w-antigravity .start:hover{background:#24418F}
+.w-antigravity .term{border-radius:0;background:#F7F8FA;color:#1D2433;box-shadow:0 1cqw 3cqw rgba(0,0,0,.25)}
+.w-antigravity .term .top{background:repeating-linear-gradient(-45deg,#C8312B 0 3cqw,#F7F8FA 3cqw 4.5cqw,#24418F 4.5cqw 7.5cqw,#F7F8FA 7.5cqw 9cqw);padding:1.6cqw}
+.w-antigravity .term .top i{display:none}
+.w-antigravity .term .cur{background:#C8312B}
+.w-antigravity .cal i,.w-antigravity .heat i{border-radius:50%}
+.w-antigravity .books i{border-radius:0}
+.w-antigravity .code div{border-radius:0;background:rgba(247,248,250,.14);backdrop-filter:none;border:.4cqw dashed currentColor}
+.w-antigravity .aura{display:none}
+.w-antigravity .s-persona .content{text-shadow:none!important;color:inherit!important}
+.w-antigravity .ring{display:none}
+.w-antigravity .actions button{border-radius:0}
+.w-antigravity .swatches button{border-radius:0}
+
+/* ---------- world: OpenCode, the library circulation card ---------- */
+.w-opencode{--display:"Big Shoulders Display","Arial Narrow",sans-serif;--mono:"Chivo Mono",ui-monospace,monospace;--stamp:#4A3478}
+.w-opencode ::selection{background:#4A3478;color:#F0DFAE}
+.w-opencode .stage{border-radius:5px}
+.w-opencode .kicker{display:none}
+.w-opencode .slide{padding-right:19cqw}
+.w-opencode .h1,.w-opencode .h2,.w-opencode .h3,.w-opencode .big{font-variation-settings:normal}
+.w-opencode .h1{font-weight:800;font-size:14cqw;line-height:.92;letter-spacing:-.005em}
+.w-opencode .h2{font-weight:800;font-size:10cqw;line-height:.95;letter-spacing:0}
+.w-opencode .h3{font-weight:700;font-size:6.8cqw;line-height:1.02;letter-spacing:.005em}
+.w-opencode .body{font-family:var(--mono);font-weight:400;font-size:3.9cqw;line-height:1.45}
+.w-opencode .big{font-weight:900;letter-spacing:-.01em;transform:rotate(-2deg);transform-origin:left bottom}
+.w-opencode .oc-weave{position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:multiply;background:repeating-linear-gradient(0deg,rgba(0,0,0,.5) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.4) 0 1px,transparent 1px 3px)}
+.w-opencode .oc-slip{position:absolute;top:14cqw;right:3.4cqw;bottom:4cqw;width:13cqw;background:#F0DFAE;color:var(--stamp);display:flex;flex-direction:column;align-items:center;gap:1.4cqw;padding:2.6cqw 0;box-shadow:0 .8cqw 2.4cqw rgba(0,0,0,.28);background-image:repeating-linear-gradient(to bottom,transparent 0 calc(5.4cqw - 1px),rgba(168,50,43,.35) calc(5.4cqw - 1px) 5.4cqw);background-position:0 6cqw;z-index:3;pointer-events:none}
+.w-opencode .oc-slip b{font:700 2.2cqw/1 var(--mono);letter-spacing:.08em;color:#A8322B;margin-bottom:1.2cqw}
+.w-opencode .oc-slip em{font:800 3.2cqw/1 var(--display);font-style:normal;letter-spacing:.02em;transform:translateX(var(--x)) rotate(var(--r));opacity:.88;white-space:nowrap}
+.w-opencode .active .oc-slip em.new{animation:stamp .45s cubic-bezier(.3,1.6,.5,1) .55s both}
+@keyframes stamp{from{opacity:0;transform:translateX(var(--x)) rotate(var(--r)) scale(2.2)}to{opacity:.88;transform:translateX(var(--x)) rotate(var(--r))}}
+.w-opencode .oc-lamp{position:absolute;inset:0;pointer-events:none;z-index:5;mix-blend-mode:soft-light;background:linear-gradient(180deg,transparent 0%,rgba(255,240,200,.0) 35%,rgba(255,240,200,.55) 50%,rgba(255,240,200,0) 65%,transparent 100%) no-repeat;background-size:100% 60%;background-position:0 -80%;opacity:0}
+.w-opencode .active .oc-lamp{animation:lamp 2.6s cubic-bezier(.4,.1,.3,1) .15s both}
+@keyframes lamp{0%{opacity:1;background-position:0 -80%}100%{opacity:1;background-position:0 220%}}
+.w-opencode .tile{border-radius:.6cqw;background:#F0DFAE!important;color:#1B1714!important;padding:3.4cqw 3cqw 4.4cqw;position:relative;background-image:linear-gradient(#A8322B,#A8322B)!important;background-size:100% .35cqw!important;background-position:0 2cqw!important;background-repeat:no-repeat!important;box-shadow:0 .6cqw 1.8cqw rgba(0,0,0,.3)}
+.w-opencode .tile::after{content:"";position:absolute;left:50%;bottom:1.4cqw;width:2.4cqw;height:2.4cqw;margin-left:-1.2cqw;border-radius:50%;background:var(--bg);box-shadow:inset 0 .3cqw .5cqw rgba(0,0,0,.35)}
+.w-opencode .tile b{font-weight:900;color:var(--stamp);transform:rotate(-1.5deg);transform-origin:left}
+.w-opencode .tile span{font-family:var(--mono);font-weight:400;font-size:2.9cqw}
+.w-opencode .tile em{font-family:var(--mono)}
+.w-opencode .barrow{grid-template-columns:24cqw 1fr 11cqw}
+.w-opencode .barrow .track{border-radius:0;height:5.6cqw;background:rgba(240,223,174,.14)!important}
+.w-opencode .t-lime .barrow .track,.w-opencode .t-cream .barrow .track,.w-opencode .t-sun .barrow .track{background:rgba(27,23,20,.1)!important}
+.w-opencode .barrow .fill{border-radius:0}
+.w-opencode .barrow .lab{font-weight:800;font-size:5cqw}
+.w-opencode .barrow .val{font-family:var(--mono)}
+.w-opencode .row .t b{font-weight:800;font-size:6.6cqw}
+.w-opencode .row .t small{font-family:var(--mono)}
+.w-opencode .row .n{font-weight:900}
+.w-opencode .hero1{border-radius:.6cqw;background:#F0DFAE!important;color:#1B1714!important}
+.w-opencode .hero1 .disc{background:transparent!important;color:var(--stamp)!important;border:.6cqw solid var(--stamp);border-radius:1cqw;transform:rotate(-4deg)}
+.w-opencode .opt{border-radius:.6cqw;border-width:.45cqw;font-size:8cqw;padding:3.4cqw 4.6cqw}
+.w-opencode .opt.right{background:#F0DFAE;color:var(--stamp);border-color:#F0DFAE}
+.w-opencode .start{border-radius:.6cqw;background:#F0DFAE;color:#A8322B;font-size:7.4cqw;font-weight:900;letter-spacing:.04em;border:.6cqw solid #A8322B;outline:.5cqw solid #F0DFAE;transform:rotate(-2deg)}
+.w-opencode .start:hover{transform:rotate(0) scale(1.03)}
+.w-opencode .term{border-radius:.6cqw;background:#F0DFAE;color:#1B1714;box-shadow:0 1cqw 3cqw rgba(0,0,0,.3)}
+.w-opencode .term .top{background:transparent;border-bottom:.35cqw solid #A8322B;padding:2.4cqw 3cqw}
+.w-opencode .term .top i{display:none}
+.w-opencode .term .top::before{content:"PHIẾU MỤC LỤC · 005.13";font:700 2.4cqw/1 var(--mono);letter-spacing:.08em;color:#A8322B}
+.w-opencode .term pre{font-family:var(--mono);font-size:4cqw}
+.w-opencode .term .cur{background:var(--stamp)}
+.w-opencode .cal i,.w-opencode .heat i{border-radius:0}
+.w-opencode .books i{border-radius:.3cqw .3cqw 0 0}
+.w-opencode .books{border-bottom-color:#F0DFAE}
+.w-opencode .code div{border-radius:.6cqw;background:#F0DFAE;color:#1B1714;backdrop-filter:none}
+.w-opencode .code b{color:var(--stamp);font-weight:900}
+.w-opencode .aura{display:none}
+.w-opencode .s-persona .content{text-shadow:none!important;color:inherit!important}
+.w-opencode .tm{border-radius:0;background:rgba(240,223,174,.2)}.w-opencode .tm i{border-radius:0;background:#F0DFAE}
+.w-opencode .ring{display:none}
+.w-opencode .actions button{border-radius:.6cqw;font-weight:800;font-size:4.6cqw}
+.w-opencode .swatches button{border-radius:.4cqw}
+.w-opencode .s-summary{padding-right:8cqw}.w-opencode .s-summary .oc-slip{display:none}
+.w-opencode .dots i.me{background:#E3B04B}
+/* shared fit rules for the three new worlds */
+:is(.w-codex,.w-antigravity,.w-opencode) .s-persona .h1{font-size:12cqw!important}
+:is(.w-codex,.w-antigravity,.w-opencode) .s-persona .code b{font-size:8.6cqw}
+:is(.w-codex,.w-antigravity,.w-opencode) .s-persona .body{font-size:4cqw;line-height:1.3;margin-top:4cqw}
+:is(.w-codex,.w-antigravity,.w-opencode) .s-persona .code{margin-top:4cqw}
+:is(.w-antigravity,.w-opencode) .s-receipts .tile em{display:none}
+:is(.w-antigravity,.w-opencode) .s-receipts .tile b{font-size:8cqw!important}
+:is(.w-antigravity,.w-opencode) .s-receipts .tile{padding:2.4cqw 2.6cqw}
+:is(.w-antigravity,.w-opencode) .s-receipts .tiles{gap:2.4cqw}
+.w-antigravity .s-receipts .tile{border-width:1.1cqw;outline-width:1cqw;outline-offset:-.7cqw}
+.w-antigravity :is(.s-receipts,.s-persona,.s-summary,.s-usecases) :is(.ag-post,.ag-waves){display:none}
+.w-antigravity :is(.s-receipts,.s-persona){padding-bottom:10cqw}
+.w-opencode .s-value .big{margin-top:6cqw!important}
+.w-opencode .s-clock svg,.w-codex .s-clock svg{width:66cqw!important}
 </style>
 </head>
 <body>
@@ -154,7 +368,7 @@ body{display:grid;place-items:center;transition:background .8s ease}
   <div id="slides"></div>
 
 
-  <div class="paused-ind"><span>PAUSED</span></div>
+  <div class="paused-ind"><span>TẠM DỪNG</span></div>
   <div class="grain"></div>
 </main>
 
@@ -166,15 +380,19 @@ const DEMO = {"year":2026,"name":"Alex","coverage":{"firstDay":"2026-01-06","las
 (function fillDemoHeat(){ const d=new Date(2026,0,6); for(let i=0;i<328;i++){ const r=Math.sin(i*1.7)*0.5+0.5; if(r>0.3){ const k=d.toISOString().slice(0,10); DEMO.heat[k]=Math.round(r*60);} d.setDate(d.getDate()+1);} })();
 
 const raw = document.getElementById('wrapped-data').textContent.trim();
-let D; try { D = JSON.parse(raw); } catch { D = null; }
+let DATA; try { DATA = JSON.parse(raw); } catch { DATA = null; }
 const params = new URLSearchParams(location.search);
-if (!D || params.has('demo')) D = DEMO;
+const TOOL_META = { claude: ['Claude Code', 'Claude'], codex: ['Codex', 'Codex'], antigravity: ['Antigravity', 'Antigravity'], opencode: ['OpenCode', 'OpenCode'], all: ['Tất cả', 'AI'] };
+if (!DATA || params.has('demo')) DATA = { year: DEMO.year, name: DEMO.name, tools: Object.entries(TOOL_META).map(([id, [label, agent]]) => ({ ...DEMO, id, label, agent, value: { ...DEMO.value, topPct: id === 'claude' ? DEMO.value.topPct : null } })) };
+if (!DATA.tools) DATA = { year: DATA.year, name: DATA.name, tools: [{ id: 'claude', label: 'Claude Code', agent: 'Claude', ...DATA }] };
+const TOOLS = DATA.tools.filter(t => t.totals);
 const MUTED_START = params.has('mute');
-const LOGO_DARK = "__AIS_LOGO_DARK__", LOGO_LIGHT = "__AIS_LOGO_LIGHT__";
+const PICK = TOOLS.length === 1 ? TOOLS[0] : TOOLS.find(t => t.id === params.get('tool')) || null;
+let D = PICK || TOOLS[0];
 
 /* ============================== helpers ============================== */
 const $ = s => document.querySelector(s);
-const fmt = n => Math.round(n || 0).toLocaleString('en-US');
+const fmt = n => Math.round(n || 0).toLocaleString('vi-VN');
 const short = n => { n = n || 0; const a = Math.abs(n);
   if (a >= 1e12) return (n/1e12).toFixed(1).replace(/\.0$/,'')+'T';
   if (a >= 1e9) return (n/1e9).toFixed(1).replace(/\.0$/,'')+'B';
@@ -182,15 +400,25 @@ const short = n => { n = n || 0; const a = Math.abs(n);
   if (a >= 1e4) return (n/1e3).toFixed(0)+'K';
   return fmt(n); };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const MONTHS = ['Tháng 1','Tháng 2','Tháng 3','Tháng 4','Tháng 5','Tháng 6','Tháng 7','Tháng 8','Tháng 9','Tháng 10','Tháng 11','Tháng 12'];
+const MON_SHORT = ['T1','T2','T3','T4','T5','T6','T7','T8','T9','T10','T11','T12'];
+const DAYS = ['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'];
+const DAYS_SHORT = ['CN','T2','T3','T4','T5','T6','T7'];
+const GENRE_VI = {'Building apps & sites':'Xây dựng app & web','Fixing bugs':'Sửa lỗi','Automation & agents':'Tự động hóa & agent','Writing & content':'Viết & nội dung','Data & analysis':'Dữ liệu & phân tích','Research & learning':'Nghiên cứu & học hỏi','Design & media':'Thiết kế & media','DevOps & setup':'DevOps & cài đặt','Refactoring & cleanup':'Refactor & dọn dẹp','Testing & review':'Kiểm thử & review','Everything else':'Khác'};
+const gname = n => GENRE_VI[n] || n;
 const dt = k => { const [y,m,d] = k.split('-').map(Number); return new Date(y, m-1, d); };
-const dateLong = k => { const d = dt(k); return `${MONTHS[d.getMonth()]} ${d.getDate()}`; };
+const dateLong = k => { const d = dt(k); return `${d.getDate()}/${d.getMonth() + 1}`; };
 const pct = x => { const p = x*100; return p >= 10 ? Math.round(p)+'%' : p >= 1 ? p.toFixed(1).replace(/\.0$/,'')+'%' : '<1%'; };
 const bigSize = (str, max = 46) => Math.min(max, 150 / Math.max(1, String(str).length));
-const plural = (n, w, ws) => `${fmt(n)} ${n === 1 ? w : (ws || w + 's')}`;
+const plural = (n, w) => `${fmt(n)} ${w}`;
 const T = D.totals || {};
-const YEAR = D.year;
+const YEAR = D.year || DATA.year;
+const AG = D.agent || 'Claude';
+const firstName = (D.name || DATA.name) && (D.name || DATA.name) !== 'You' ? (D.name || DATA.name) : null;
+const BRAND_A = D.id === 'all' ? 'AI' : D.id === 'claude' || !D.id ? 'Claude' : D.label;
+const BRAND = `${BRAND_A} Wrapped`;
+const VENDOR = { claude: 'Anthropic', codex: 'OpenAI', antigravity: 'Google' }[D.id] || 'từng nhà cung cấp';
+document.title = `${BRAND} ${YEAR}`;
 
 /* ============================== palette ============================== */
 const P = {
@@ -206,8 +434,110 @@ const P = {
   night:  {bg:'#1A1240', fg:'#F3EEE3', ac:'#FF7AB8', soft:'rgba(255,255,255,.1)'},
 };
 
+/* ============================== worlds: each tool's story lives in its own visual world ============================== */
+const WORLDS = {
+  codex: {
+    font: 'Barlow Condensed', mono: 'Barlow Condensed',
+    P: {
+      cream:  {bg:'#EFE6CF', fg:'#1C1A17', ac:'#B3261E'}, orange: {bg:'#B3261E', fg:'#F6ECD6', ac:'#1C1A17'},
+      ink:    {bg:'#1C1A17', fg:'#EFE6CF', ac:'#EF8A7C'}, violet: {bg:'#2F5D50', fg:'#F3EBD6', ac:'#F1DC8A'},
+      pink:   {bg:'#F2C9C4', fg:'#1C1A17', ac:'#B3261E'}, lime:   {bg:'#F1DC8A', fg:'#1C1A17', ac:'#2F5D50'},
+      sky:    {bg:'#C9D8E6', fg:'#1C1A17', ac:'#2A3F8F'}, forest: {bg:'#2F5D50', fg:'#F3EBD6', ac:'#F1DC8A'},
+      sun:    {bg:'#E8C66A', fg:'#1C1A17', ac:'#B3261E'}, night:  {bg:'#23392F', fg:'#EFE6CF', ac:'#EF8A7C'},
+    },
+    map: { '#161412':'#1C1A17', '#F3EEE3':'#EFE6CF', '#FFF6EA':'#F6ECD6', '#FFF8EE':'#F6ECD6', '#FFFFFF':'#F6ECD6', '#E2653A':'#B3261E', '#6C4BFF':'#2A3F8F',
+      '#FF7AB8':'#EF8A7C', '#C8F43A':'#F1DC8A', '#55C6F5':'#C9D8E6', '#FFC53D':'#E8C66A', '#0F3B2D':'#2F5D50', '#A3F0C4':'#CFE0C8', '#FF8E5E':'#C94A3D', '#FF9ECB':'#F2C9C4' },
+    heat: ['rgba(42,63,143,.3)', 'rgba(42,63,143,.55)', '#2A3F8F', '#1C1A17'],
+    card: [
+      { name: 'giấy trắng', bg: '#EFE6CF', fg: '#1C1A17', panel: '#1C1A17', pfg: '#EFE6CF', ac: '#B3261E' },
+      { name: 'liên hồng', bg: '#F2C9C4', fg: '#1C1A17', panel: '#2F5D50', pfg: '#F3EBD6', ac: '#B3261E' },
+      { name: 'liên vàng', bg: '#F1DC8A', fg: '#1C1A17', panel: '#B3261E', pfg: '#F6ECD6', ac: '#2A3F8F' },
+      { name: 'đồng hồ', bg: '#1C1A17', fg: '#EFE6CF', panel: '#EFE6CF', pfg: '#1C1A17', ac: '#EF8A7C' },
+    ],
+  },
+  antigravity: {
+    font: 'Archivo', mono: 'Cousine',
+    P: {
+      cream:  {bg:'#EEF2F6', fg:'#1D2433', ac:'#C8312B'}, orange: {bg:'#C8312B', fg:'#F7F8FA', ac:'#1D2433'},
+      ink:    {bg:'#1D2433', fg:'#EEF2F6', ac:'#F0B23A'}, violet: {bg:'#24418F', fg:'#F7F8FA', ac:'#F0B23A'},
+      pink:   {bg:'#CFE0EF', fg:'#1D2433', ac:'#C8312B'}, lime:   {bg:'#CFE0EF', fg:'#1D2433', ac:'#24418F'},
+      sky:    {bg:'#DCE7F1', fg:'#1D2433', ac:'#C8312B'}, forest: {bg:'#2F7D4F', fg:'#F7F8FA', ac:'#F0B23A'},
+      sun:    {bg:'#E9B444', fg:'#1D2433', ac:'#24418F'}, night:  {bg:'#162A5C', fg:'#EEF2F6', ac:'#F29A92'},
+    },
+    map: { '#161412':'#1D2433', '#F3EEE3':'#EEF2F6', '#FFF6EA':'#F7F8FA', '#FFF8EE':'#F7F8FA', '#FFFFFF':'#F7F8FA', '#E2653A':'#C8312B', '#6C4BFF':'#24418F',
+      '#FF7AB8':'#F29A92', '#C8F43A':'#F0B23A', '#55C6F5':'#8FB6DC', '#FFC53D':'#E9B444', '#0F3B2D':'#2F7D4F', '#A3F0C4':'#CFE6D6', '#FF8E5E':'#D9564E', '#FF9ECB':'#E9B9B4' },
+    heat: ['rgba(36,65,143,.28)', 'rgba(36,65,143,.55)', '#24418F', '#C8312B'],
+    card: [
+      { name: 'thư xanh', bg: '#CFE0EF', fg: '#1D2433', panel: '#24418F', pfg: '#F7F8FA', ac: '#C8312B' },
+      { name: 'giấy trắng', bg: '#EEF2F6', fg: '#1D2433', panel: '#C8312B', pfg: '#F7F8FA', ac: '#24418F' },
+      { name: 'mực đêm', bg: '#1D2433', fg: '#EEF2F6', panel: '#E9B444', pfg: '#1D2433', ac: '#F29A92' },
+      { name: 'tem đỏ', bg: '#C8312B', fg: '#F7F8FA', panel: '#EEF2F6', pfg: '#1D2433', ac: '#F0B23A' },
+    ],
+  },
+  opencode: {
+    font: 'Big Shoulders Display', mono: 'Chivo Mono',
+    P: {
+      cream:  {bg:'#C99A2E', fg:'#1B1714', ac:'#4A3478'}, orange: {bg:'#A8322B', fg:'#F0DFAE', ac:'#F0DFAE'},
+      ink:    {bg:'#1B1714', fg:'#F0DFAE', ac:'#E3B04B'}, violet: {bg:'#4A3478', fg:'#F0DFAE', ac:'#E3B04B'},
+      pink:   {bg:'#5E1F2B', fg:'#F0DFAE', ac:'#E3B04B'}, lime:   {bg:'#F0DFAE', fg:'#1B1714', ac:'#4A3478'},
+      sky:    {bg:'#22345C', fg:'#F0DFAE', ac:'#E3B04B'}, forest: {bg:'#1F5A46', fg:'#F0DFAE', ac:'#E3B04B'},
+      sun:    {bg:'#C99A2E', fg:'#1B1714', ac:'#4A3478'}, night:  {bg:'#22345C', fg:'#F0DFAE', ac:'#E8826F'},
+    },
+    map: { '#161412':'#1B1714', '#F3EEE3':'#F0DFAE', '#FFF6EA':'#F0DFAE', '#FFF8EE':'#F0DFAE', '#FFFFFF':'#F0DFAE', '#E2653A':'#A8322B', '#6C4BFF':'#4A3478',
+      '#FF7AB8':'#E8826F', '#C8F43A':'#E3B04B', '#55C6F5':'#7FA3C9', '#FFC53D':'#E3B04B', '#0F3B2D':'#1F5A46', '#A3F0C4':'#CFE0B8', '#FF8E5E':'#C25A43', '#FF9ECB':'#E9C9A3' },
+    heat: ['rgba(74,52,120,.3)', 'rgba(74,52,120,.55)', '#4A3478', '#A8322B'],
+    card: [
+      { name: 'vải đỏ', bg: '#A8322B', fg: '#F0DFAE', panel: '#F0DFAE', pfg: '#1B1714', ac: '#E3B04B' },
+      { name: 'vải xanh', bg: '#1F5A46', fg: '#F0DFAE', panel: '#F0DFAE', pfg: '#1B1714', ac: '#E3B04B' },
+      { name: 'vải chàm', bg: '#22345C', fg: '#F0DFAE', panel: '#C99A2E', pfg: '#1B1714', ac: '#E8826F' },
+      { name: 'thẻ vàng', bg: '#F0DFAE', fg: '#1B1714', panel: '#A8322B', pfg: '#F0DFAE', ac: '#4A3478' },
+    ],
+  },
+};
+const W = WORLDS[D.id] || null;
+if (W) { Object.keys(P).forEach(k => P[k] = { ...W.P[k], soft: P[k].soft }); document.body.classList.add('w-' + D.id); }
+const c = hex => (W && W.map[hex.toUpperCase()]) || hex;
+const HEAT = W ? W.heat : ['rgba(108,75,255,.35)', 'rgba(108,75,255,.62)', '#6C4BFF', '#161412'];
+
+/* real active days, used as date stamps and postmarks */
+const ACTIVE_DAYS = Object.keys(D.heat || {}).sort();
+const stampDate = k => { const d = dt(k); return `${String(d.getDate()).padStart(2, '0')} TH${d.getMonth() + 1} ${String(d.getFullYear()).slice(2)}`; };
+
+/* per-world furniture drawn behind every slide */
+function decor(s, i, n) {
+  if (!W) return '';
+  if (D.id === 'codex') {
+    // the scoresheet: ruled rows, a move-number column, and one ink line that runs through the whole game
+    const y = 4, wob = k => (Math.sin(i * 2.3 + k) * 1.8).toFixed(2);
+    const ink = `<svg class="cx-ink" viewBox="0 0 100 8" aria-hidden="true"><path d="M-1 ${y} C 18 ${y + +wob(1)}, 32 ${y + +wob(2)}, 50 ${y + +wob(3) * .6} S 82 ${y + +wob(4)}, 101 ${y}" pathLength="1"/></svg>`;
+    const head = i === 0 ? `<div class="cx-form"><span><small>Giải</small>${esc(BRAND)} ${YEAR}</span><span><small>Ván</small>1</span><span><small>Trắng</small>${esc(firstName || 'Bạn')}</span><span><small>Đen</small>${esc(AG)}</span></div>` : '';
+    const rows = Array.from({ length: 18 }, (_, k) => `<span>${i + k}</span>`).join('');
+    return `${head}<div class="cx-sheet"><div class="cx-col">${i ? `<b>${i}.</b>` : ''}${i ? rows.replace(/^<span>\d+<\/span>/, '') : ''}</div></div>${ink}`;
+  }
+  if (D.id === 'antigravity') {
+    const day = ACTIVE_DAYS.length ? ACTIVE_DAYS[Math.min(ACTIVE_DAYS.length - 1, Math.floor(i / Math.max(1, n - 1) * (ACTIVE_DAYS.length - 1)))] : null;
+    const rot = ((i * 37) % 24) - 12;
+    const pm = `<svg class="ag-post" viewBox="0 0 120 120" style="--r:${rot}deg" aria-hidden="true"><defs><path id="pm${i}" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs>
+      <circle cx="60" cy="60" r="56" /><circle cx="60" cy="60" r="34" />
+      <text class="ring"><textPath href="#pm${i}">BẰNG ĐƯỜNG HÀNG KHÔNG · ANTIGRAVITY ${YEAR} ·</textPath></text>
+      <text x="60" y="54" class="lab">BƯỚC</text><text x="60" y="76" class="num">${i || 1}</text>
+      ${day ? `<text x="60" y="88" class="dte">${stampDate(day)}</text>` : ''}</svg>`;
+    const waves = `<svg class="ag-waves" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true">${[6, 16, 26, 36].map(yy => `<path d="M0 ${yy} q12.5 -6 25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0"/>`).join('')}</svg>`;
+    return `<div class="ag-chev" aria-hidden="true"></div><div class="ag-fold" aria-hidden="true"><i></i><i></i></div>${i ? waves + pm : ''}`;
+  }
+  if (D.id === 'opencode') {
+    // the date-due slip fills with one real active day per card you pull
+    const want = Math.min(i, 13);
+    const picks = ACTIVE_DAYS.length ? Array.from({ length: want }, (_, k) => ACTIVE_DAYS[Math.floor((k + 1) / 14 * (ACTIVE_DAYS.length - 1))]) : [];
+    const stamps = picks.map((k, j) => `<em style="--r:${((j * 53) % 9) - 4}deg;--x:${(j * 29) % 5 - 2}px${j === want - 1 ? ';--new:1' : ''}"${j === want - 1 ? ' class="new"' : ''}>${stampDate(k)}</em>`).join('');
+    return `<div class="oc-weave" aria-hidden="true"></div><div class="oc-slip" aria-hidden="true"><b>HẠN TRẢ</b>${stamps}</div><div class="oc-lamp" aria-hidden="true"></div>`;
+  }
+  return '';
+}
+
 /* decorative shapes: cut-paper feel, never logos */
 function shapes(list) {
+  if (W) return '';
   return `<div class="shapes">${list.map(s => {
     const st = `left:${s.x}cqw;top:${s.y}cqh;width:${s.w}cqw;height:${s.w}cqw;--t:${s.t||14}s;--dx:${s.dx||3}cqw;--dy:${s.dy||-4}cqw;--rot:${s.r||18}deg;opacity:${s.o??1}`;
     let svg = '';
@@ -286,49 +616,81 @@ const Music = (() => {
   };
 })();
 
+/* ============================== picker ============================== */
+const PICK_ART = {
+  claude: '<svg viewBox="0 0 60 60"><path d="M30 6l5 15 15-5-9 13 13 9-16 1 1 16-9-13-9 13 1-16-16-1 13-9-9-13 15 5z" fill="#E2653A"/></svg>',
+  codex: '<svg viewBox="0 0 60 60"><g stroke="#1C1A17" stroke-width="1.4" fill="none"><path d="M6 14h48M6 26h48M6 38h48M6 50h48M18 6v50"/></g><path d="M24 22c4-6 8 4 12-2s6 2 10-3" stroke="#2A3F8F" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="44" cy="44" r="7" stroke="#B3261E" stroke-width="2.4" fill="none"/></svg>',
+  antigravity: '<svg viewBox="0 0 60 60"><rect x="3" y="3" width="54" height="54" fill="none" stroke="#C8312B" stroke-width="5" stroke-dasharray="7 5"/><circle cx="38" cy="26" r="11" fill="none" stroke="#1D2433" stroke-width="1.6"/><path d="M8 40q5-3 10 0t10 0t10 0" stroke="#1D2433" stroke-width="1.4" fill="none"/></svg>',
+  opencode: '<svg viewBox="0 0 60 60"><rect x="30" y="6" width="22" height="48" fill="#F0DFAE"/><g fill="#4A3478"><rect x="33" y="16" width="16" height="3" transform="rotate(-4 41 17)"/><rect x="33" y="24" width="16" height="3" transform="rotate(3 41 25)"/><rect x="33" y="32" width="16" height="3" transform="rotate(-2 41 33)"/></g></svg>',
+  all: '<svg viewBox="0 0 60 60"><circle cx="20" cy="22" r="10" fill="#E2653A"/><rect x="32" y="12" width="18" height="18" fill="#2F5D50"/><rect x="10" y="36" width="18" height="16" fill="#24418F"/><rect x="34" y="36" width="16" height="16" fill="#A8322B"/></svg>',
+};
+const PICK_LOOK = { claude: ['#F3EEE3', '#161412'], codex: ['#EFE6CF', '#1C1A17'], antigravity: ['#CFE0EF', '#1D2433'], opencode: ['#A8322B', '#F0DFAE'], all: ['#161412', '#F3EEE3'] };
+function toolUrl(id) { const q = new URLSearchParams(); if (params.has('demo')) q.set('demo', '1'); if (params.has('mute')) q.set('mute', '1'); if (id) q.set('tool', id); return '?' + q.toString(); }
+function goPicker() { location.search = toolUrl(null); }
+function picker() {
+  document.body.classList.add('picking');
+  $('#chrome').style.visibility = $('#bars').style.visibility = 'hidden';
+  const list = TOOLS.map((t, i) => { const [bg, fg] = PICK_LOOK[t.id] || PICK_LOOK.all; const tt = t.totals || {};
+    return `<a class="pick a" href="${toolUrl(t.id)}" style="--d:${.25 + i * .08}s;background:${bg};color:${fg}">
+      <span class="art">${PICK_ART[t.id] || PICK_ART.all}</span>
+      <span class="nm"><b>${esc(t.id === 'all' ? 'Tất cả công cụ' : t.label)}</b><small>${fmt(tt.prompts)} prompt · ${fmt(tt.activeDays)} ngày</small></span>
+      <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`; }).join('');
+  $('#slides').innerHTML = `<section class="slide active pickslide" style="background:#161412;color:#F3EEE3">
+    <div class="content">
+      <div class="h1 a" style="--d:.05s">Năm ${DATA.year || YEAR} của bạn với AI.</div>
+      <div class="body a mt1" style="--d:.15s;opacity:.8">Mỗi công cụ là một câu chuyện riêng. Chọn một để bắt đầu.</div>
+      <nav class="picks mt3" aria-label="Chọn công cụ">${list}</nav>
+      <div class="spacer"></div>
+      <div class="unofficial" style="opacity:.6">Đọc từ lịch sử trên máy này. Không gì bị gửi đi.</div>
+    </div></section>`;
+  const first = document.querySelector('.pick'); if (first) first.focus({ preventScroll: true });
+}
+
+if (!PICK) picker(); else main();
+function main() {
+$('#brandline').textContent = `${BRAND} ${YEAR}`;
 /* ============================== slides ============================== */
 const S = [];
 const add = (o) => S.push(Object.assign({ dur: 7500, energy: 2 }, o));
-const firstName = D.name && D.name !== 'You' ? D.name : null;
 const topModel = (D.models || [])[0];
 const CH = D.chat || null;
-const sessWord = T.codeSessions === 0 && CH ? 'chats' : CH ? 'sessions and chats' : 'sessions';
+const sessWord = T.codeSessions === 0 && CH ? 'cuộc chat' : CH ? 'phiên và cuộc chat' : 'phiên làm việc';
 const hours = T.activeHours || 0;
-const useMin = hours < 2, timeN = useMin ? Math.max(1, T.minutes || Math.round(hours * 60)) : hours, timeU = useMin ? 'minutes' : 'hours';
+const useMin = hours < 2, timeN = useMin ? Math.max(1, T.minutes || Math.round(hours * 60)) : hours, timeU = useMin ? 'phút' : 'giờ';
 
 // 1. Cover
 add({ id: 'cover', theme: 'cream', dur: 0, energy: 0, html: () => `
   <svg class="ring" viewBox="0 0 200 200"><defs><path id="cp" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs>
-  <text fill="${P.cream.ac}"><textPath href="#cp">claude wrapped ${YEAR} &#183; your year with claude &#183; claude wrapped ${YEAR} &#183; your year &#183;</textPath></text></svg>
-  ${shapes([{k:'flower',x:-18,y:68,w:56,c:P.cream.ac,t:18},{k:'circle',x:72,y:3,w:32,c:'#6C4BFF',t:12}])}
+  <text fill="${P.cream.ac}"><textPath href="#cp">${BRAND.toLowerCase()} ${YEAR} &#183; một năm cùng ${AG.toLowerCase()} &#183; ${BRAND.toLowerCase()} ${YEAR} &#183; năm của bạn &#183;</textPath></text></svg>
+  ${shapes([{k:'flower',x:-18,y:68,w:56,c:P.cream.ac,t:18},{k:'circle',x:72,y:3,w:32,c:c('#6C4BFF'),t:12}])}
   <div class="content">
-    <div class="kicker a" style="--d:.1s">${firstName ? esc(firstName) + ', this is' : 'This is'}</div>
-    <div class="h1 a mt1" style="--d:.2s;font-size:19cqw">Your ${YEAR}<br>Claude<br>Wrapped</div>
-    <div class="body a mt2" style="--d:.45s;max-width:70cqw">Every session, every prompt, and every late night with Claude, wrapped into one story.</div>
+    <div class="kicker a" style="--d:.1s">${firstName ? esc(firstName) + ', đây là' : 'Đây là'}</div>
+    <div class="h1 a mt1" style="--d:.2s;font-size:19cqw">${esc(BRAND_A)}<br>Wrapped<br>${YEAR} của bạn</div>
+    <div class="body a mt2" style="--d:.45s;max-width:70cqw">Mọi phiên làm việc, mọi prompt và mọi đêm thức khuya cùng ${AG}, gói gọn trong một câu chuyện.</div>
     <div class="spacer"></div>
-    <div class="a" style="--d:.7s"><button class="start" id="startBtn"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>Let's go</button></div>
-    <div class="small a mt2" style="--d:.9s">Sound on for the full experience. Made from your Claude history on this computer. Nothing leaves it.</div>
+    <div class="a" style="--d:.7s"><button class="start" id="startBtn"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>Bắt đầu</button></div>
+    <div class="small a mt2" style="--d:.9s">Bật âm thanh để trải nghiệm trọn vẹn. Tạo từ lịch sử ${AG} trên máy này. Không gì bị gửi đi.</div>
   </div>` });
 
 // 2. Intro
 add({ id: 'intro', theme: 'orange', dur: 6000, energy: 1, html: () => `
-  ${shapes([{k:'circle',x:58,y:-6,w:70,c:'#FF8E5E',t:16},{k:'star',x:-10,y:70,w:46,c:'#161412',t:20,r:60},{k:'stripes',x:68,y:74,w:34,c:'#FFF6EA',o:.5}])}
+  ${shapes([{k:'circle',x:58,y:-6,w:70,c:c('#FF8E5E'),t:16},{k:'star',x:-10,y:70,w:46,c:c('#161412'),t:20,r:60},{k:'stripes',x:68,y:74,w:34,c:c('#FFF6EA'),o:.5}])}
   <div class="content" style="justify-content:center">
-    <div class="h1 a" style="--d:.15s">${YEAR} was a big year for you and Claude.</div>
-    <div class="h3 a mt3" style="--d:1.4s">You asked. Claude built.<br>Let's look back at all of it.</div>
+    <div class="h1 a" style="--d:.15s">${YEAR} là một năm bùng nổ của bạn và ${AG}.</div>
+    <div class="h3 a mt3" style="--d:1.4s">Bạn hỏi. ${AG} làm.<br>Cùng nhìn lại tất cả nhé.</div>
   </div>` });
 
 // 3. First prompt
 if (D.firstPrompt) {
   const fp = D.firstPrompt;
   add({ id: 'first', theme: 'ink', dur: 8000, energy: 1, html: () => `
-    ${shapes([{k:'grid',x:62,y:6,w:36,c:'#C8F43A',o:.5},{k:'half',x:-8,y:80,w:56,c:'#E2653A',t:15}])}
+    ${shapes([{k:'grid',x:62,y:6,w:36,c:c('#C8F43A'),o:.5},{k:'half',x:-8,y:80,w:56,c:c('#E2653A'),t:15}])}
     <div class="content">
-      <div class="kicker a" style="--d:.1s">Where it started</div>
-      <div class="h2 a mt1" style="--d:.2s">${dateLong(fp.date)}. Your first prompt of ${YEAR}${D.coverage && D.coverage.partial ? ' (as far back as your history goes)' : ''}:</div>
-      <div class="term a mt3" style="--d:.6s"><div class="top"><i></i><i></i><i></i></div><pre><span style="color:#E2653A">&gt; </span><span id="typed"></span><span class="cur"></span></pre></div>
+      <div class="kicker a" style="--d:.1s">Nơi mọi thứ bắt đầu</div>
+      <div class="h2 a mt1" style="--d:.2s">Ngày ${dateLong(fp.date)}. Prompt đầu tiên của bạn năm ${YEAR}${D.coverage && D.coverage.partial ? ' (xa nhất mà lịch sử còn lưu)' : ''}:</div>
+      <div class="term a mt3" style="--d:.6s"><div class="top"><i></i><i></i><i></i></div><pre><span style="color:${c('#E2653A')}">&gt; </span><span id="typed"></span><span class="cur"></span></pre></div>
       <div class="spacer"></div>
-      <div class="body a" style="--d:1.2s">${fp.project ? 'In <b>' + esc(fp.project) + '</b>. ' : ''}Everything after this started with that one line.</div>
+      <div class="body a" style="--d:1.2s">${fp.project ? 'Trong <b>' + esc(fp.project) + '</b>. ' : ''}Mọi thứ sau đó đều bắt đầu từ dòng này.</div>
     </div>`,
     enter(el) { const s = fp.text.length > 150 ? fp.text.slice(0, 147) + '...' : fp.text; const out = el.querySelector('#typed'); out.textContent = ''; let i = 0; clearInterval(this._t);
       setTimeout(() => { this._t = setInterval(() => { out.textContent = s.slice(0, ++i); if (i >= s.length) clearInterval(this._t); }, Math.max(18, Math.min(70, 1800 / s.length))); }, 900); } });
@@ -338,17 +700,17 @@ if (D.firstPrompt) {
 add({ id: 'days', theme: 'lime', dur: 8500, energy: 2, html: () => {
   const vals = Object.values(D.heat || {}).sort((a, b) => a - b); const q = p => vals[Math.floor(p * (vals.length - 1))] || 1;
   const q1 = q(.25), q2 = q(.5), q3 = q(.8);
-  const col = v => !v ? 'rgba(22,20,18,.09)' : v <= q1 ? 'rgba(108,75,255,.35)' : v <= q2 ? 'rgba(108,75,255,.62)' : v <= q3 ? '#6C4BFF' : '#161412';
+  const col = v => !v ? 'rgba(22,20,18,.09)' : v <= q1 ? HEAT[0] : v <= q2 ? HEAT[1] : v <= q3 ? HEAT[2] : HEAT[3];
   const months = MONTHS.map((mn, m) => { const first = new Date(YEAR, m, 1), days = new Date(YEAR, m + 1, 0).getDate(); const cells = [];
     for (let i = 0; i < first.getDay(); i++) cells.push('<i style="visibility:hidden"></i>');
     for (let d = 1; d <= days; d++) { const k = `${YEAR}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`; cells.push(`<i style="background:${col((D.heat || {})[k] || 0)};--d:${(0.5 + m*0.1 + d*0.005).toFixed(3)}s"></i>`); }
-    return `<div class="mon"><div class="mn">${mn.slice(0,3)}</div><div class="cal">${cells.join('')}</div></div>`; }).join('');
+    return `<div class="mon"><div class="mn">${MON_SHORT[m]}</div><div class="cal">${cells.join('')}</div></div>`; }).join('');
   return `<div class="content">
-    <div class="kicker a" style="--d:.1s">Showing up</div>
-    <div class="h1 a mt1" style="--d:.2s">You opened Claude on <span style="color:#6C4BFF">${fmt(T.activeDays)}</span> days this year.</div>
+    <div class="kicker a" style="--d:.1s">Chăm chỉ có mặt</div>
+    <div class="h1 a mt1" style="--d:.2s">Bạn đã mở ${AG} <span style="color:${c('#6C4BFF')}">${fmt(T.activeDays)}</span> ngày trong năm nay.</div>
     <div class="months mt3">${months}</div>
     <div class="spacer"></div>
-    ${T.longestStreak > 1 ? `<div class="h3 a" style="--d:2.2s">Your longest streak: ${plural(T.longestStreak, 'day')} in a row${T.streakEnd ? ', ending ' + dateLong(T.streakEnd) : ''}.</div>` : ''}
+    ${T.longestStreak > 1 ? `<div class="h3 a" style="--d:2.2s">Chuỗi dài nhất: ${plural(T.longestStreak, 'ngày')} liên tiếp${T.streakEnd ? ', kết thúc ngày ' + dateLong(T.streakEnd) : ''}.</div>` : ''}
   </div>`; } });
 
 // 5. Quiz (guess first, then reveal)
@@ -360,10 +722,10 @@ add({ id: 'days', theme: 'lime', dur: 8500, energy: 2, html: () => {
   if (new Set(opts).size < 3) opts = [actual, actual + 7, Math.max(1, Math.round(actual / 3))];
   opts = opts.map(v => ({ v, right: v === actual })).sort(() => Math.random() - .5);
   add({ id: 'quiz', theme: 'violet', dur: 0, energy: 2, quiz: true, html: () => `
-    ${shapes([{k:'star',x:72,y:38,w:30,c:'#C8F43A',t:22,r:90},{k:'ring',x:-22,y:34,w:36,c:'#FF7AB8'}])}
+    ${shapes([{k:'star',x:72,y:38,w:30,c:c('#C8F43A'),t:22,r:90},{k:'ring',x:-22,y:34,w:36,c:c('#FF7AB8')}])}
     <div class="content">
-      <div class="kicker a" style="--d:.1s">Quick game</div>
-      <div class="h2 a mt1" style="--d:.2s">How many ${useHours ? 'hours do you think you spent with Claude' : 'prompts do you think you sent'} this year?</div>
+      <div class="kicker a" style="--d:.1s">Đố vui</div>
+      <div class="h2 a mt1" style="--d:.2s">Bạn nghĩ năm nay mình đã ${useHours ? `dành bao nhiêu giờ với ${AG}` : 'gửi bao nhiêu prompt'}?</div>
       <div class="spacer"></div>
       <div class="opts">${opts.map((o, i) => `<button class="opt a" style="--d:${.5 + i*.15}s" data-right="${o.right}"><span>${fmt(o.v)}</span><span class="mark"></span></button>`).join('')}</div>
       <div class="h3 mt2" id="quizMsg" style="min-height:8cqw"></div>
@@ -371,60 +733,60 @@ add({ id: 'days', theme: 'lime', dur: 8500, energy: 2, html: () => {
     enter(el) { el.querySelectorAll('.opt').forEach(b => { b.classList.remove('right', 'wrong'); b.disabled = false; b.querySelector('.mark').textContent = ''; b.onclick = (e) => {
       e.stopPropagation(); if (el.dataset.done) return; el.dataset.done = 1; const ok = b.dataset.right === 'true';
       el.querySelectorAll('.opt').forEach(x => { if (x.dataset.right === 'true') { x.classList.add('right'); x.querySelector('.mark').textContent = '✓'; } else x.classList.add('wrong'); });
-      el.querySelector('#quizMsg').textContent = ok ? 'Nailed it. You know yourself.' : 'Not quite. Here is the real number.';
+      el.querySelector('#quizMsg').textContent = ok ? 'Chính xác! Bạn hiểu mình quá.' : 'Chưa đúng rồi. Đây là con số thật.';
       ok ? Music.sparkle() : Music.tap(); Player.resumeAfter(2400); }; }); delete el.dataset.done; el.querySelector('#quizMsg').textContent = ''; } });
 }
 
 // 6. Hours reveal
 add({ id: 'hours', theme: 'pink', dur: 8000, energy: 3, cue: 'impact', html: () => `
-  ${shapes([{k:'circle',x:30,y:26,w:100,c:'#FF9ECB',t:16},{k:'star',x:74,y:13,w:20,c:'#161412',r:90}])}
+  ${shapes([{k:'circle',x:30,y:26,w:100,c:c('#FF9ECB'),t:16},{k:'star',x:74,y:13,w:20,c:c('#161412'),r:90}])}
   <div class="content">
-    <div class="kicker a" style="--d:.1s">Time well spent</div>
+    <div class="kicker a" style="--d:.1s">Thời gian đáng giá</div>
     <div class="spacer"></div>
-    <div class="h2 a" style="--d:.2s">You spent</div>
+    <div class="h2 a" style="--d:.2s">Bạn đã dành</div>
     <div class="big a" style="--d:.35s;font-size:${bigSize(fmt(timeN))}cqw" data-count="${timeN}">0</div>
-    <div class="h2 a" style="--d:.5s">${timeU} with Claude.</div>
+    <div class="h2 a" style="--d:.5s">${timeU} với ${AG}.</div>
     <div class="spacer"></div>
-    <div class="h3 a" style="--d:1.6s">That's ${hours >= 48 ? fmt(Math.round(hours / 24)) + ' full days' : hours >= 8 ? Math.round(hours / 8) + ' full workdays' : 'a solid start'}.</div>
-    ${T.claudeHours > hours * 1.15 ? `<div class="body a mt2" style="--d:2.2s">And because you ran sessions side by side, Claude itself logged <b>${fmt(T.claudeHours)} hours</b> of work for you.</div>` : ''}
+    <div class="h3 a" style="--d:1.6s">Tương đương ${hours >= 48 ? fmt(Math.round(hours / 24)) + ' ngày trọn vẹn' : hours >= 8 ? Math.round(hours / 8) + ' ngày làm việc' : 'một khởi đầu vững chắc'}.</div>
+    ${T.claudeHours > hours * 1.15 ? `<div class="body a mt2" style="--d:2.2s">Và vì bạn chạy nhiều phiên song song, bản thân ${AG} đã làm việc <b>${fmt(T.claudeHours)} giờ</b> cho bạn.</div>` : ''}
   </div>` });
 
 // 7. Prompts and words
 {
   const novels = (T.claudeWords || 0) / 80000;
   const nBooks = Math.max(1, Math.min(36, Math.round(novels)));
-  const bookColors = ['#161412','#E2653A','#6C4BFF','#FFF6EA','#FF7AB8','#C8F43A','#0F3B2D'];
+  const bookColors = [c('#161412'),c('#E2653A'),c('#6C4BFF'),c('#FFF6EA'),c('#FF7AB8'),c('#C8F43A'),c('#0F3B2D')];
   add({ id: 'words', theme: 'sky', dur: 8500, energy: 3, html: () => `
-    ${shapes([{k:'circle',x:-14,y:42,w:30,c:'#FFF6EA',o:.55}])}
+    ${shapes([{k:'circle',x:-14,y:42,w:30,c:c('#FFF6EA'),o:.55}])}
     <div class="content">
-      <div class="kicker a" style="--d:.1s">The conversation</div>
-      <div class="h1 a mt1" style="--d:.2s">You sent <span data-count="${T.prompts}">0</span> prompts.</div>
-      <div class="h2 a mt2" style="--d:1.2s">Claude wrote back ${short(T.claudeWords)} words.</div>
+      <div class="kicker a" style="--d:.1s">Cuộc trò chuyện</div>
+      <div class="h1 a mt1" style="--d:.2s">Bạn đã gửi <span data-count="${T.prompts}">0</span> prompt.</div>
+      <div class="h2 a mt2" style="--d:1.2s">${AG} đáp lại ${short(T.claudeWords)} từ.</div>
       <div class="spacer"></div>
       <div class="books">${Array.from({ length: nBooks }, (_, i) => `<i style="height:${(nBooks > 18 ? 12 : 18) + (i*37)%(nBooks > 18 ? 8 : 14)}cqw;background:${bookColors[i % bookColors.length]};--d:${(1.8 + i*0.06).toFixed(2)}s"></i>`).join('')}</div>
-      <div class="h3 a mt2" style="--d:2.4s">${novels >= 1 ? `That's about ${fmt(Math.round(novels))} novel${Math.round(novels) === 1 ? '' : 's'} worth of words.` : `That's ${fmt(T.claudeWords)} words, written just for you.`}</div>
+      <div class="h3 a mt2" style="--d:2.4s">${novels >= 1 ? `Ngang khoảng ${fmt(Math.round(novels))} cuốn tiểu thuyết.` : `Đó là ${fmt(T.claudeWords)} từ, viết riêng cho bạn.`}</div>
     </div>` });
 }
 
 // 8-9. Top model
 if (topModel) {
   add({ id: 'model-tease', theme: 'night', dur: 3800, energy: 2, cue: 'riser', html: () => `
-    ${shapes([{k:'ring',x:10,y:30,w:80,c:'#FF7AB8',t:8,o:.6},{k:'ring',x:24,y:38,w:52,c:'#6C4BFF',t:10,o:.8}])}
+    ${shapes([{k:'ring',x:10,y:30,w:80,c:c('#FF7AB8'),t:8,o:.6},{k:'ring',x:24,y:38,w:52,c:c('#6C4BFF'),t:10,o:.8}])}
     <div class="content" style="justify-content:center;text-align:center">
-      <div class="h2 a" style="--d:.1s">Out of every model you used this year,</div>
-      <div class="h2 a mt2" style="--d:1.2s;color:#FF7AB8">one was your favorite.</div>
+      <div class="h2 a" style="--d:.1s">Trong tất cả model bạn dùng năm nay,</div>
+      <div class="h2 a mt2" style="--d:1.2s;color:${c('#FF7AB8')}">có một cái bạn yêu thích nhất.</div>
     </div>` });
   const others = D.models.slice(1, 5);
   const maxShare = D.models[0].share || 1;
   add({ id: 'model', theme: 'sun', dur: 9000, energy: 4, cue: 'impact', html: () => `
-    ${shapes([{k:'star',x:46,y:4,w:66,c:'#FFFFFF',t:26,r:120,o:.55},{k:'circle',x:-16,y:44,w:34,c:'#6C4BFF'}])}
+    ${shapes([{k:'star',x:46,y:4,w:66,c:c('#FFFFFF'),t:26,r:120,o:.55},{k:'circle',x:-16,y:44,w:34,c:c('#6C4BFF')}])}
     <div class="content">
-      <div class="kicker a" style="--d:.1s">Your top model</div>
+      <div class="kicker a" style="--d:.1s">Model hàng đầu của bạn</div>
       <div class="big pop" style="--d:.25s;font-size:${bigSize(topModel.name.split(' ').reduce((a, w) => w.length > a.length ? w : a, ''), 40)}cqw;margin-top:4cqw;line-height:.86">${topModel.name.split(' ').map(esc).join('<br>')}</div>
-      <div class="h3 a mt2" style="--d:.8s">${pct(topModel.share)} of everything Claude did for you ran on ${esc(topModel.name)}.</div>
+      <div class="h3 a mt2" style="--d:.8s">${pct(topModel.share)} mọi việc ${AG} làm cho bạn chạy trên ${esc(topModel.name)}.</div>
       <div class="spacer"></div>
-      ${others.length ? `<div class="kicker a" style="--d:1.4s">The rest of your lineup</div>
-      <div class="rank mt1">${others.map((m, i) => `<div class="barrow a" style="--d:${1.5 + i*.15}s"><span class="lab">${i+2}. ${esc(m.name)}</span><span class="track" style="background:rgba(22,20,18,.1)"><span class="fill" data-w="${Math.max(4, m.share / maxShare * 100)}" style="background:#161412"></span></span><span class="val">${pct(m.share)}</span></div>`).join('')}</div>` : ''}
+      ${others.length ? `<div class="kicker a" style="--d:1.4s">Phần còn lại của đội hình</div>
+      <div class="rank mt1">${others.map((m, i) => `<div class="barrow a" style="--d:${1.5 + i*.15}s"><span class="lab">${i+2}. ${esc(m.name)}</span><span class="track" style="background:rgba(22,20,18,.1)"><span class="fill" data-w="${Math.max(4, m.share / maxShare * 100)}" style="background:${c('#161412')}"></span></span><span class="val">${pct(m.share)}</span></div>`).join('')}</div>` : ''}
     </div>` });
 }
 
@@ -432,35 +794,35 @@ if (topModel) {
 if ((D.projects || []).length > 1) {
   const [p1, ...rest] = D.projects;
   add({ id: 'projects', theme: 'cream', dur: 8500, energy: 3, html: () => `
-    ${shapes([{k:'flower',x:66,y:-6,w:44,c:'#E2653A',t:20}])}
+    ${shapes([{k:'flower',x:66,y:-6,w:44,c:c('#E2653A'),t:20}])}
     <div class="content">
-      <div class="kicker a" style="--d:.1s">Your top projects</div>
-      <div class="h2 a mt1" style="--d:.2s">The places you kept coming back to.</div>
-      <div class="hero1 a mt3" style="--d:.5s;background:#161412;color:#F3EEE3">
-        <div class="disc" style="background:#E2653A;color:#161412">1</div>
-        <div style="min-width:0"><div class="h2" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p1.name)}</div><div class="small" style="opacity:.8">${fmt(p1.hours)} hours &#183; ${plural(p1.sessions, 'session')}</div></div>
+      <div class="kicker a" style="--d:.1s">Dự án hàng đầu</div>
+      <div class="h2 a mt1" style="--d:.2s">Những nơi bạn cứ quay lại mãi.</div>
+      <div class="hero1 a mt3" style="--d:.5s;background:${c('#161412')};color:${c('#F3EEE3')}">
+        <div class="disc" style="background:${c('#E2653A')};color:${c('#161412')}">1</div>
+        <div style="min-width:0"><div class="h2" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p1.name)}</div><div class="small" style="opacity:.8">${fmt(p1.hours)} giờ &#183; ${plural(p1.sessions, 'phiên')}</div></div>
       </div>
-      <div class="rank">${rest.map((p, i) => `<div class="row slideL" style="--d:${.9 + i*.15}s"><span class="n">${i+2}</span><span class="t"><b>${esc(p.name)}</b><small>${fmt(p.hours)} hours &#183; ${plural(p.prompts, 'prompt')}</small></span></div>`).join('')}</div>
+      <div class="rank">${rest.map((p, i) => `<div class="row slideL" style="--d:${.9 + i*.15}s"><span class="n">${i+2}</span><span class="t"><b>${esc(p.name)}</b><small>${fmt(p.hours)} giờ &#183; ${plural(p.prompts, 'prompt')}</small></span></div>`).join('')}</div>
     </div>` });
 }
 
-// 10b. The Claude app (only with a claude.ai export)
+// 10b. The ${AG} app (only with a claude.ai export)
 if (CH && CH.conversations) {
   add({ id: 'chat', theme: 'cream', dur: 9000, energy: 3, html: () => `
-    ${shapes([{k:'circle',x:66,y:16,w:42,c:'#6C4BFF',t:18}])}
+    ${shapes([{k:'circle',x:66,y:16,w:42,c:c('#6C4BFF'),t:18}])}
     <div class="content">
-      <div class="kicker a" style="--d:.1s">In the Claude app</div>
-      <div class="h2 a mt1" style="--d:.2s">You started</div>
+      <div class="kicker a" style="--d:.1s">Trong ứng dụng Claude</div>
+      <div class="h2 a mt1" style="--d:.2s">Bạn đã mở</div>
       <div class="big a" style="--d:.35s;font-size:${bigSize(fmt(CH.conversations), 34)}cqw" data-count="${CH.conversations}">0</div>
-      <div class="h2 a" style="--d:.5s">chats with Claude.</div>
+      <div class="h2 a" style="--d:.5s">cuộc chat với Claude.</div>
       <div class="tiles mt3">
-        <div class="tile pop" style="--d:.9s;background:#161412;color:#FFF6EA"><b data-count="${CH.messages}">0</b><span>messages back and forth</span></div>
-        ${CH.artifacts ? `<div class="tile pop" style="--d:1.05s;background:#E2653A;color:#161412"><b data-count="${CH.artifacts}">0</b><span>artifacts Claude made for you</span></div>` : ''}
-        ${CH.projects ? `<div class="tile pop" style="--d:1.2s;background:#6C4BFF;color:#FFF8EE"><b>${fmt(CH.projects)}</b><span>${CH.projects === 1 ? 'project' : 'projects'} you set up</span></div>` : ''}
-        ${CH.attachments ? `<div class="tile pop" style="--d:1.35s;background:#FFF6EA;color:#161412"><b data-count="${CH.attachments}">0</b><span>files you shared</span></div>` : ''}
+        <div class="tile pop" style="--d:.9s;background:${c('#161412')};color:${c('#FFF6EA')}"><b data-count="${CH.messages}">0</b><span>tin nhắn qua lại</span></div>
+        ${CH.artifacts ? `<div class="tile pop" style="--d:1.05s;background:${c('#E2653A')};color:${c('#161412')}"><b data-count="${CH.artifacts}">0</b><span>artifact ${AG} tạo cho bạn</span></div>` : ''}
+        ${CH.projects ? `<div class="tile pop" style="--d:1.2s;background:${c('#6C4BFF')};color:${c('#FFF8EE')}"><b>${fmt(CH.projects)}</b><span>project bạn đã tạo</span></div>` : ''}
+        ${CH.attachments ? `<div class="tile pop" style="--d:1.35s;background:${c('#FFF6EA')};color:${c('#161412')}"><b data-count="${CH.attachments}">0</b><span>file bạn chia sẻ</span></div>` : ''}
       </div>
       <div class="spacer"></div>
-      ${CH.longest ? `<div class="h3 a" style="--d:1.9s">Your longest chat, "${esc(CH.longest.name)}", went ${fmt(CH.longest.messages)} messages deep.</div>` : ''}
+      ${CH.longest ? `<div class="h3 a" style="--d:1.9s">Cuộc chat dài nhất, "${esc(CH.longest.name)}", kéo dài ${fmt(CH.longest.messages)} tin nhắn.</div>` : ''}
     </div>` });
 }
 
@@ -469,13 +831,13 @@ if (CH && CH.conversations) {
   const list = (D.skills || []).length ? D.skills : (D.slash || []);
   if (list.length) {
     add({ id: 'skills', theme: 'forest', dur: 8500, energy: 3, html: () => `
-      ${shapes([{k:'stripes',x:64,y:4,w:40,c:'#FFC53D',o:.7,r:-10},{k:'circle',x:-20,y:80,w:48,c:'#A3F0C4',o:.25}])}
+      ${shapes([{k:'stripes',x:64,y:4,w:40,c:c('#FFC53D'),o:.7,r:-10},{k:'circle',x:-20,y:80,w:48,c:c('#A3F0C4'),o:.25}])}
       <div class="content">
-        <div class="kicker a" style="--d:.1s">On repeat</div>
-        <div class="h2 a mt1" style="--d:.2s">Your most-played ${(D.skills || []).length ? 'skills' : 'commands'}.</div>
-        <div class="rank mt3">${list.slice(0, 5).map((s, i) => `<div class="row slideL" style="--d:${.5 + i*.18}s"><span class="n" style="color:#FFC53D">${i+1}</span><span class="t"><b>/${esc(s.name)}</b><small>played ${plural(s.count, 'time')}</small></span></div>`).join('')}</div>
+        <div class="kicker a" style="--d:.1s">Nghe đi nghe lại</div>
+        <div class="h2 a mt1" style="--d:.2s">${(D.skills || []).length ? 'Skill' : 'Lệnh'} được bạn dùng nhiều nhất.</div>
+        <div class="rank mt3">${list.slice(0, 5).map((s, i) => `<div class="row slideL" style="--d:${.5 + i*.18}s"><span class="n" style="color:${c('#FFC53D')}">${i+1}</span><span class="t"><b>/${esc(s.name)}</b><small>dùng ${plural(s.count, 'lần')}</small></span></div>`).join('')}</div>
         <div class="spacer"></div>
-        <div class="body a" style="--d:1.8s">/${esc(list[0].name)} was your song of the year.</div>
+        <div class="body a" style="--d:1.8s">/${esc(list[0].name)} là bài hit của năm.</div>
       </div>` });
   }
 }
@@ -483,16 +845,16 @@ if (CH && CH.conversations) {
 // 12. Tools
 if ((D.tools || []).length) {
   const tl = D.tools.slice(0, 6); const max = tl[0].count || 1;
-  const label = n => n === 'MCP' ? 'Connectors (MCP)' : n === 'Task' || n === 'Agent' ? 'Subagents' : n;
+  const label = n => n === 'MCP' ? 'Kết nối (MCP)' : n === 'Task' || n === 'Agent' ? 'Subagent' : n;
   add({ id: 'tools', theme: 'ink', dur: 8000, energy: 3, html: () => `
-    ${shapes([{k:'half',x:66,y:-10,w:46,c:'#6C4BFF',t:14,o:.8}])}
+    ${shapes([{k:'half',x:66,y:-10,w:46,c:c('#6C4BFF'),t:14,o:.8}])}
     <div class="content">
-      <div class="kicker a" style="--d:.1s">Claude's toolbox</div>
-      <div class="h2 a mt1" style="--d:.2s">Your most-used tool was <span style="color:#C8F43A">${esc(label(tl[0].name))}</span>.</div>
+      <div class="kicker a" style="--d:.1s">Hộp đồ nghề của ${AG}</div>
+      <div class="h2 a mt1" style="--d:.2s">Công cụ dùng nhiều nhất là <span style="color:${c('#C8F43A')}">${esc(label(tl[0].name))}</span>.</div>
       <div class="big a" style="--d:.5s;font-size:${bigSize(fmt(tl[0].count), 30)}cqw;margin-top:3cqw" data-count="${tl[0].count}">0</div>
-      <div class="small a" style="--d:.6s">times Claude reached for it</div>
+      <div class="small a" style="--d:.6s">lần ${AG} dùng tới nó</div>
       <div class="spacer"></div>
-      <div class="rank">${tl.map((t, i) => `<div class="barrow a" style="--d:${1 + i*.12}s"><span class="lab">${esc(label(t.name))}</span><span class="track" style="background:rgba(255,255,255,.08)"><span class="fill" data-w="${Math.max(3, t.count / max * 100)}" style="background:${i ? '#F3EEE3' : '#C8F43A'}"></span></span><span class="val">${short(t.count)}</span></div>`).join('')}</div>
+      <div class="rank">${tl.map((t, i) => `<div class="barrow a" style="--d:${1 + i*.12}s"><span class="lab">${esc(label(t.name))}</span><span class="track" style="background:rgba(255,255,255,.08)"><span class="fill" data-w="${Math.max(3, t.count / max * 100)}" style="background:${i ? c('#F3EEE3') : c('#C8F43A')}"></span></span><span class="val">${short(t.count)}</span></div>`).join('')}</div>
     </div>` });
 }
 
@@ -500,10 +862,10 @@ if ((D.tools || []).length) {
 if ((D.useCases || []).length) {
   const uc = D.useCases.filter(u => u.name !== 'Everything else').slice(0, 6);
   const top1 = uc[0] || D.useCases[0];
-  const cols = ['#161412', '#6C4BFF', '#E2653A', '#FFF6EA', '#0F3B2D', '#55C6F5'];
-  const fg = ['#FF7AB8', '#FFF8EE', '#161412', '#161412', '#A3F0C4', '#161412'];
+  const cols = [c('#161412'), c('#6C4BFF'), c('#E2653A'), c('#FFF6EA'), c('#0F3B2D'), c('#55C6F5')];
+  const fg = [c('#FF7AB8'), c('#FFF8EE'), c('#161412'), c('#161412'), c('#A3F0C4'), c('#161412')];
   // simple circle packing
-  const W = 84, H = 92; let circles = [];
+  const W = D.id === 'opencode' || D.id === 'codex' ? 72 : 84, H = D.id === 'opencode' || D.id === 'codex' ? 70 : D.id === 'antigravity' ? 76 : 92; let circles = [];
   const tot = uc.reduce((a, u) => a + u.share, 0) || 1;
   for (let scale = 1.0; scale > .3; scale -= .05) {
     circles = []; let ok = true;
@@ -515,62 +877,62 @@ if ((D.useCases || []).length) {
     if (ok) break; }
   add({ id: 'usecases', theme: 'pink', dur: 8500, energy: 3, html: () => `
     <div class="content">
-      <div class="kicker a" style="--d:.1s">Your genres</div>
-      <div class="h2 a mt1" style="--d:.2s">You used Claude for ${plural(D.useCases.length, 'kind')} of work. Your top genre was ${esc(top1.name)}.</div>
-      <div style="position:relative;width:${W}cqw;height:${H}cqw;margin-top:4cqw">${circles.map(c => `<div class="pop" style="--d:${.6 + c.i*.15}s;position:absolute;left:${c.x - c.r}cqw;top:${c.y - c.r}cqw;width:${2*c.r}cqw;height:${2*c.r}cqw;border-radius:50%;background:${cols[c.i]};color:${fg[c.i]};display:grid;place-items:center;text-align:center;padding:1.5cqw"><div><div style="font-weight:800;font-size:${Math.max(3, c.r/3.2)}cqw;line-height:1">${pct(c.u.share)}</div><div style="font-weight:700;font-size:${Math.max(2.4, c.r/7)}cqw;line-height:1.1;margin-top:.6cqw">${esc(c.u.name)}</div></div></div>`).join('')}</div>
+      <div class="kicker a" style="--d:.1s">Thể loại của bạn</div>
+      <div class="h2 a mt1" style="--d:.2s">Bạn dùng ${AG} cho ${plural(D.useCases.length, 'loại')} công việc. Thể loại hàng đầu: ${esc(gname(top1.name))}.</div>
+      <div style="position:relative;width:${W}cqw;height:${H}cqw;margin-top:4cqw">${circles.map(c => `<div class="pop" style="--d:${.6 + c.i*.15}s;position:absolute;left:${c.x - c.r}cqw;top:${c.y - c.r}cqw;width:${2*c.r}cqw;height:${2*c.r}cqw;border-radius:50%;background:${cols[c.i]};color:${fg[c.i]};display:grid;place-items:center;text-align:center;padding:1.5cqw"><div><div style="font-weight:800;font-size:${Math.max(3, c.r/3.2)}cqw;line-height:1">${pct(c.u.share)}</div><div style="font-weight:700;font-size:${Math.max(2.4, c.r/7)}cqw;line-height:1.1;margin-top:.6cqw">${esc(gname(c.u.name))}</div></div></div>`).join('')}</div>
     </div>` });
 }
 
 // 14. Languages
 if ((D.langs || []).length) {
-  const L = D.langs.slice(0, 6); const lc = ['#E2653A','#6C4BFF','#161412','#FF7AB8','#0F3B2D','#FFC53D'];
+  const L = D.langs.slice(0, 6); const lc = [c('#E2653A'),c('#6C4BFF'),c('#161412'),c('#FF7AB8'),c('#0F3B2D'),c('#FFC53D')];
   add({ id: 'langs', theme: 'sky', dur: 7000, energy: 2, html: () => `
-    ${shapes([{k:'grid',x:66,y:70,w:34,c:'#161412',o:.5},{k:'star',x:-10,y:-4,w:34,c:'#FFF6EA',r:90}])}
+    ${shapes([{k:'grid',x:66,y:70,w:34,c:c('#161412'),o:.5},{k:'star',x:-10,y:-4,w:34,c:c('#FFF6EA'),r:90}])}
     <div class="content">
-      <div class="kicker a" style="--d:.1s">Languages</div>
-      <div class="h1 a mt1" style="--d:.2s">Your top language was ${esc(L[0].name)}.</div>
+      <div class="kicker a" style="--d:.1s">Ngôn ngữ</div>
+      <div class="h1 a mt1" style="--d:.2s">Ngôn ngữ hàng đầu: ${esc(L[0].name)}.</div>
       <div class="a mt3" style="--d:.7s;display:flex;height:14cqw;border-radius:4cqw;overflow:hidden">${L.map((l, i) => `<div style="flex:${l.share};background:${lc[i]}"></div>`).join('')}</div>
       <div class="rank mt2">${L.map((l, i) => `<div class="row slideL" style="--d:${1 + i*.1}s"><span style="width:5cqw;height:5cqw;border-radius:50%;background:${lc[i]}"></span><span class="t"><b style="font-size:5cqw">${esc(l.name)}</b></span><span class="small" style="opacity:1">${pct(l.share)}</span></div>`).join('')}</div>
     </div>` });
 }
 
-// 15. Claude clock
+// 15. ${AG} clock
 {
   const H = D.clock?.hours || []; const mx = Math.max(1, ...H); const ph = D.clock?.peakHour ?? 12;
   const wd = D.weekdays || []; const topDay = wd.length ? DAYS[wd.indexOf(Math.max(...wd))] : null;
   const bars = H.map((v, h) => { const a = (h / 24) * Math.PI * 2 - Math.PI / 2; const r0 = 22, r1 = 22 + (v / mx) * 24;
-    return `<line x1="${50 + r0*Math.cos(a)}" y1="${50 + r0*Math.sin(a)}" x2="${50 + r1*Math.cos(a)}" y2="${50 + r1*Math.sin(a)}" stroke="${h === ph ? '#FF7AB8' : '#F3EEE3'}" stroke-width="3.4" stroke-linecap="round" class="pop" style="--d:${(.6 + h*.04).toFixed(2)}s;transform-origin:50px 50px"/>`; }).join('');
+    return `<line x1="${50 + r0*Math.cos(a)}" y1="${50 + r0*Math.sin(a)}" x2="${50 + r1*Math.cos(a)}" y2="${50 + r1*Math.sin(a)}" stroke="${h === ph ? c('#FF7AB8') : c('#F3EEE3')}" stroke-width="3.4" stroke-linecap="round" class="pop" style="--d:${(.6 + h*.04).toFixed(2)}s;transform-origin:50px 50px"/>`; }).join('');
   add({ id: 'clock', theme: 'night', dur: 8000, energy: 2, html: () => `
     <div class="content">
-      <div class="kicker a" style="--d:.1s">Your Claude clock</div>
-      <div class="h1 a mt1" style="--d:.2s">You're ${/^[aeiou]/i.test(D.clock?.label || 'Builder') ? 'an' : 'a'} <span style="color:#FF7AB8">${esc(D.clock?.label || 'Builder')}</span>.</div>
+      <div class="kicker a" style="--d:.1s">Đồng hồ ${AG} của bạn</div>
+      <div class="h1 a mt1" style="--d:.2s">Bạn là <span style="color:${c('#FF7AB8')}">${esc(D.clock?.label || 'Builder')}</span>.</div>
       <svg viewBox="0 0 100 100" class="mt2" style="width:78cqw;align-self:center;overflow:visible">${bars}
-        <text x="50" y="47" text-anchor="middle" fill="#F3EEE3" style="font:800 7px var(--display)">${esc(D.clock?.peakLabel || '')}</text>
-        <text x="50" y="56" text-anchor="middle" fill="#F3EEE3" opacity=".7" style="font:500 3.2px var(--mono)">PEAK HOUR</text>
-        ${[['12a',50,1.5],['6a',99,51],['12p',50,100],['6p',1,51]].map(([t,x,y]) => `<text x="${x}" y="${y}" text-anchor="middle" fill="#F3EEE3" opacity=".55" style="font:500 3px var(--mono)">${t}</text>`).join('')}
+        <text x="50" y="47" text-anchor="middle" fill="${c('#F3EEE3')}" style="font:800 7px var(--display)">${esc(D.clock?.peakLabel || '')}</text>
+        <text x="50" y="56" text-anchor="middle" fill="${c('#F3EEE3')}" opacity=".7" style="font:500 3.2px var(--mono)">GIỜ CAO ĐIỂM</text>
+        ${[['0h',50,1.5],['6h',99,51],['12h',50,100],['18h',1,51]].map(([t,x,y]) => `<text x="${x}" y="${y}" text-anchor="middle" fill="${c('#F3EEE3')}" opacity=".55" style="font:500 3px var(--mono)">${t}</text>`).join('')}
       </svg>
       <div class="spacer"></div>
-      ${topDay ? `<div class="h3 a" style="--d:1.8s">Your busiest day of the week: ${topDay}.</div>` : ''}
+      ${topDay ? `<div class="h3 a" style="--d:1.8s">Ngày bận rộn nhất trong tuần: ${topDay}.</div>` : ''}
     </div>` });
 }
 
 // 16. Biggest day
 if (D.biggestDay) {
   const b = D.biggestDay, ls = D.longestSession;
-  const lsTxt = ls && ls.minutes >= 30 ? (ls.minutes >= 120 ? `${Math.floor(ls.minutes/60)} hours ${ls.minutes % 60} minutes` : `${ls.minutes} minutes`) : null;
+  const lsTxt = ls && ls.minutes >= 30 ? (ls.minutes >= 120 ? `${Math.floor(ls.minutes/60)} giờ ${ls.minutes % 60} phút` : `${ls.minutes} phút`) : null;
   add({ id: 'bigday', theme: 'orange', dur: 8500, energy: 3, html: () => `
-    ${shapes([{k:'circle',x:70,y:58,w:44,c:'#161412',t:20}])}
+    ${shapes([{k:'circle',x:70,y:58,w:44,c:c('#161412'),t:20}])}
     <div class="content">
-      <div class="kicker a" style="--d:.1s">Your biggest day</div>
-      <div class="h1 a mt1" style="--d:.2s">${dateLong(b.date)} was a big one.</div>
+      <div class="kicker a" style="--d:.1s">Ngày bùng nổ nhất</div>
+      <div class="h1 a mt1" style="--d:.2s">Ngày ${dateLong(b.date)} là một ngày ra trò.</div>
       <div class="tiles mt3">
-        <div class="tile pop" style="--d:.7s;background:#161412;color:#FFF6EA"><b data-count="${b.prompts}">0</b><span>prompts</span></div>
-        <div class="tile pop" style="--d:.85s;background:#FFF6EA;color:#161412"><b>${fmt(b.sessions)}</b><span>${sessWord}</span></div>
-        ${b.claudeHours ? `<div class="tile pop" style="--d:1s;background:#FFF6EA;color:#161412"><b>${b.claudeHours}</b><span>hours of Claude work${b.hours && b.claudeHours > b.hours * 1.2 ? ' in ' + b.hours + ' real hours' : ''}</span></div>` : ''}
-        <div class="tile pop" style="--d:1.15s;background:#161412;color:#FFF6EA"><b>${DAYS[dt(b.date).getDay()].slice(0,3)}</b><span>${DAYS[dt(b.date).getDay()]}, ${dateLong(b.date)}</span></div>
+        <div class="tile pop" style="--d:.7s;background:${c('#161412')};color:${c('#FFF6EA')}"><b data-count="${b.prompts}">0</b><span>prompt</span></div>
+        <div class="tile pop" style="--d:.85s;background:${c('#FFF6EA')};color:${c('#161412')}"><b>${fmt(b.sessions)}</b><span>${sessWord}</span></div>
+        ${b.claudeHours ? `<div class="tile pop" style="--d:1s;background:${c('#FFF6EA')};color:${c('#161412')}"><b>${b.claudeHours}</b><span>giờ ${AG} làm việc${b.hours && b.claudeHours > b.hours * 1.2 ? ' trong ' + b.hours + ' giờ thực' : ''}</span></div>` : ''}
+        <div class="tile pop" style="--d:1.15s;background:${c('#161412')};color:${c('#FFF6EA')}"><b>${DAYS_SHORT[dt(b.date).getDay()]}</b><span>${DAYS[dt(b.date).getDay()]}, ${dateLong(b.date)}</span></div>
       </div>
       <div class="spacer"></div>
-      ${lsTxt ? `<div class="h3 a" style="--d:1.8s">Your longest session ran ${lsTxt}${ls.project ? ' in ' + esc(ls.project) : ''}.</div>` : ''}
+      ${lsTxt ? `<div class="h3 a" style="--d:1.8s">Phiên dài nhất kéo dài ${lsTxt}${ls.project ? ' trong ' + esc(ls.project) : ''}.</div>` : ''}
     </div>` });
 }
 
@@ -578,26 +940,26 @@ if (D.biggestDay) {
 {
   const r = D.receipts || {};
   const all = [
-    { v: r.absolutelyRight, l: 'times Claude said "You\'re absolutely right"', q: r.absolutelyRight ? (r.absolutelyRight > 50 ? 'It meant it every time.' : 'Claude has been working on it.') : 'Zero. Claude grew up this year.', force: true },
-    { v: r.please, l: 'times you said please', q: r.please ? 'Claude noticed.' : 'Not once. Bold.', force: true },
-    { v: r.interrupts, l: 'times you hit Esc mid-answer', q: 'You know what you want.', force: true },
-    { v: r.thanks, l: 'times you said thank you', q: 'Manners never go out of style.' },
-    { v: r.pushback, l: 'times you told Claude it was wrong', q: 'Keeping it honest.' },
-    { v: r.wow, l: 'times Claude got a "wow" or "perfect"', q: 'Those were good days.' },
-    { v: r.swears, l: 'times you swore at Claude', q: 'It happens to the best of us.' },
-    { v: T.commits, l: 'commits Claude helped you ship', q: 'Out the door.' },
-    { v: T.subagents, l: 'subagents you put to work', q: 'Your own little team.' },
-    { v: T.linesWritten, l: 'lines of code and text Claude wrote', q: 'Line by line.' },
-    { v: r.allCaps, l: 'prompts typed in ALL CAPS', q: 'WE HEARD YOU.' },
+    { v: r.absolutelyRight, l: `lần ${AG} nói "You're absolutely right"`, q: r.absolutelyRight ? (r.absolutelyRight > 50 ? 'Lần nào cũng thật lòng.' : `${AG} đang cố bớt rồi.`) : `Không lần nào. ${AG} trưởng thành rồi.`, force: true },
+    { v: r.please, l: 'lần bạn nói "please"', q: r.please ? `${AG} có để ý đấy.` : 'Chưa lần nào. Gan thật.', force: true },
+    { v: r.interrupts, l: 'lần bạn bấm Esc giữa chừng', q: 'Bạn biết mình muốn gì.', force: true },
+    { v: r.thanks, l: 'lần bạn nói cảm ơn', q: 'Lịch sự chẳng bao giờ lỗi mốt.' },
+    { v: r.pushback, l: `lần bạn bảo ${AG} sai rồi`, q: 'Giữ cho nó trung thực.' },
+    { v: r.wow, l: `lần ${AG} được khen "wow" hay "perfect"`, q: 'Những ngày tươi đẹp.' },
+    { v: r.swears, l: `lần bạn chửi ${AG}`, q: 'Ai rồi cũng có lúc.' },
+    { v: T.commits, l: `commit ${AG} giúp bạn ship`, q: 'Lên production!' },
+    { v: T.subagents, l: 'subagent bạn giao việc', q: 'Đội quân nhỏ của riêng bạn.' },
+    { v: T.linesWritten, l: `dòng code và chữ ${AG} viết`, q: 'Từng dòng một.' },
+    { v: r.allCaps, l: 'prompt gõ TOÀN CHỮ HOA', q: 'NGHE RỒI MÀ.' },
   ];
   const forced = all.filter(x => x.force);
   const extra = all.filter(x => !x.force && x.v > 0).sort((a, b) => (b.v > 999 ? 0 : b.v) - (a.v > 999 ? 0 : a.v)).slice(0, 3);
   const tiles = forced.concat(extra).slice(0, 6);
-  const tc = [['#161412','#C8F43A'],['#FFF6EA','#161412'],['#E2653A','#161412'],['#FF7AB8','#161412'],['#161412','#FFF6EA'],['#55C6F5','#161412']];
+  const tc = [[c('#161412'),c('#C8F43A')],[c('#FFF6EA'),c('#161412')],[c('#E2653A'),c('#161412')],[c('#FF7AB8'),c('#161412')],[c('#161412'),c('#FFF6EA')],[c('#55C6F5'),c('#161412')]];
   add({ id: 'receipts', theme: 'violet', dur: 10000, energy: 3, html: () => `
     <div class="content">
-      <div class="kicker a" style="--d:.1s">The receipts</div>
-      <div class="h2 a mt1" style="--d:.2s">We counted the little things too.</div>
+      <div class="kicker a" style="--d:.1s">Bằng chứng</div>
+      <div class="h2 a mt1" style="--d:.2s">Cả những điều nhỏ nhặt cũng được đếm.</div>
       <div class="tiles mt2" style="flex:1;grid-auto-rows:1fr">${tiles.map((t, i) => `<div class="tile pop" style="--d:${.5 + i*.22}s;background:${tc[i][0]};color:${tc[i][1]};min-height:0"><b data-count="${t.v || 0}" style="font-size:${(t.v||0) > 99999 ? 7.4 : 9.5}cqw">0</b><span>${esc(t.l)}</span><em>${esc(t.q)}</em></div>`).join('')}</div>
     </div>` });
 }
@@ -605,14 +967,14 @@ if (D.biggestDay) {
 // 18. Value
 if ((D.value?.usd || 0) > 0) {
   add({ id: 'value', theme: 'ink', dur: 9000, energy: 4, cue: 'impact', html: () => `
-    ${shapes([{k:'star',x:58,y:54,w:46,c:'#FFC53D',t:30,r:180,o:.9},{k:'circle',x:-14,y:60,w:30,c:'#E2653A'}])}
+    ${shapes([{k:'star',x:58,y:54,w:46,c:c('#FFC53D'),t:30,r:180,o:.9},{k:'circle',x:-14,y:60,w:30,c:c('#E2653A')}])}
     <div class="content">
-      <div class="kicker a" style="--d:.1s">The bill you didn't pay</div>
-      <div class="h2 a mt1" style="--d:.2s">At API prices, your year with Claude was worth</div>
-      <div class="big a" style="--d:.5s;color:#FFC53D;font-size:${D.value.usd >= 100000 ? 19 : 23}cqw;margin-top:3cqw">$<span data-count="${D.value.usd}">0</span></div>
-      <div class="h3 a mt2" style="--d:1.3s">That's about $${fmt(D.value.perActiveDay)} for every day you showed up, across ${short(T.tokens)} tokens.</div>
+      <div class="kicker a" style="--d:.1s">Hóa đơn bạn không phải trả</div>
+      <div class="h2 a mt1" style="--d:.2s">Theo giá API, một năm của bạn với ${AG} đáng giá</div>
+      <div class="big a" style="--d:.5s;color:${c('#FFC53D')};font-size:${D.value.usd >= 100000 ? 19 : 23}cqw;margin-top:3cqw">$<span data-count="${D.value.usd}">0</span></div>
+      <div class="h3 a mt2" style="--d:1.3s">Khoảng $${fmt(D.value.perActiveDay)} cho mỗi ngày bạn có mặt, qua ${short(T.tokens)} token.</div>
       <div class="spacer"></div>
-      <div class="foot a" style="--d:1.8s">Estimate: your token counts times Anthropic's list prices per model. If you're on a subscription, this is not what you paid.</div>
+      <div class="foot a" style="--d:1.8s">Ước tính: số token của bạn nhân với giá niêm yết của ${VENDOR} theo từng model. Nếu bạn dùng gói thuê bao, đây không phải số tiền bạn đã trả.</div>
     </div>` });
 }
 
@@ -621,13 +983,13 @@ if (D.value?.topPct != null) {
   const tp = D.value.topPct; const lit = Math.max(1, Math.round(tp * 10));
   add({ id: 'toppct', theme: 'violet', dur: 9000, energy: 4, html: () => `
     <div class="content">
-      <div class="kicker a" style="--d:.1s">How you stack up</div>
-      <div class="h2 a mt1" style="--d:.2s">You're in the</div>
-      <div class="big pop" style="--d:.4s;color:#C8F43A;font-size:30cqw">top ${tp}%</div>
-      <div class="h2 a" style="--d:.7s">of Claude Code users.</div>
+      <div class="kicker a" style="--d:.1s">Bạn đứng ở đâu</div>
+      <div class="h2 a mt1" style="--d:.2s">Bạn nằm trong</div>
+      <div class="big pop" style="--d:.4s;color:${c('#C8F43A')};font-size:30cqw">top ${tp}%</div>
+      <div class="h2 a" style="--d:.7s">người dùng Claude Code.</div>
       <div class="dots mt3 a" style="--d:1s">${Array.from({ length: 1000 }, (_, i) => `<i class="${i < lit ? 'me' : ''}"></i>`).reverse().join('')}</div>
       <div class="spacer"></div>
-      <div class="foot a" style="--d:1.6s">Estimated from your daily usage against Anthropic's published Claude Code benchmark (about $13 a day on average, under $30 for 90% of users). Each dot is 1 in 1,000.</div>
+      <div class="foot a" style="--d:1.6s">Ước tính từ mức dùng hằng ngày so với số liệu Claude Code do Anthropic công bố (trung bình khoảng $13/ngày, dưới $30 với 90% người dùng). Mỗi chấm là 1 trên 1.000.</div>
     </div>` });
 }
 
@@ -635,94 +997,121 @@ if (D.value?.topPct != null) {
 {
   const p = D.personality || {};
   add({ id: 'persona-tease', theme: 'night', dur: 4200, energy: 2, cue: 'riser', html: () => `
-    ${shapes([{k:'flower',x:-20,y:56,w:80,c:'#6C4BFF',t:10,o:.7},{k:'flower',x:46,y:-10,w:70,c:'#FF7AB8',t:12,o:.6}])}
+    ${shapes([{k:'flower',x:-20,y:56,w:80,c:c('#6C4BFF'),t:10,o:.7},{k:'flower',x:46,y:-10,w:70,c:c('#FF7AB8'),t:12,o:.6}])}
     <div class="content" style="justify-content:center">
-      <div class="h2 a" style="--d:.1s">One more thing.</div>
-      <div class="h1 a mt2" style="--d:1.1s">We figured out your Claude personality.</div>
+      <div class="h2 a" style="--d:.1s">Còn một điều nữa.</div>
+      <div class="h1 a mt2" style="--d:1.1s">Chúng tôi đã tìm ra tính cách ${AG} của bạn.</div>
     </div>` });
-  const c1 = p.colors?.[0] || '#6C4BFF', c2 = p.colors?.[1] || '#FF7AB8';
+  const c1 = p.colors?.[0] || c('#6C4BFF'), c2 = p.colors?.[1] || c('#FF7AB8');
   add({ id: 'persona', theme: 'ink', dur: 11000, energy: 4, cue: 'impact', bg: c1, html: () => `
-    <div class="aura"><i style="width:90cqw;height:90cqw;left:-20cqw;top:-10cqw;background:${c1}"></i><i style="width:80cqw;height:80cqw;right:-25cqw;top:40cqh;background:${c2};animation-delay:-3s"></i><i style="width:60cqw;height:60cqw;left:10cqw;bottom:-20cqw;background:#161412;opacity:.6;animation-delay:-6s"></i></div>
+    <div class="aura"><i style="width:90cqw;height:90cqw;left:-20cqw;top:-10cqw;background:${c1}"></i><i style="width:80cqw;height:80cqw;right:-25cqw;top:40cqh;background:${c2};animation-delay:-3s"></i><i style="width:60cqw;height:60cqw;left:10cqw;bottom:-20cqw;background:${c('#161412')};opacity:.6;animation-delay:-6s"></i></div>
     <div class="content" style="color:#fff;text-shadow:0 .4cqw 2cqw rgba(0,0,0,.25)">
-      <div class="kicker a" style="--d:.1s">Your Claude personality</div>
+      <div class="kicker a" style="--d:.1s">Tính cách ${AG} của bạn</div>
       <div class="h1 pop mt1" style="--d:.3s;font-size:15cqw">${esc(p.name || 'The Builder')}</div>
       <div class="h3 a mt2" style="--d:.8s">${esc(p.tagline || '')}</div>
       <div class="code mt3">${(p.legend || []).map((l, i) => `<div class="pop" style="--d:${1.2 + i*.15}s"><b>${l.letter}</b><small>${esc(l.word)}</small></div>`).join('')}</div>
       <div class="body a mt3" style="--d:1.9s">${esc(p.desc || '')}</div>
       <div class="spacer"></div>
       ${(p.traits || []).length ? `<div class="traits">${p.traits.slice(0, 4).map((t, i) => `<div class="trait a" style="--d:${2.1 + i*.15}s"><span>${esc(t.label)}</span><span class="tm"><i style="width:${Math.round(Math.max(.04, Math.min(1, t.value || 0)) * 100)}%"></i></span><span>${Math.round(Math.min(1, t.value || 0) * 100)}%</span></div>`).join('')}</div>` : ''}
-      ${p.runnerUp ? `<div class="small a mt2" style="--d:2.8s;opacity:.9">Runner-up: ${esc(p.runnerUp)}</div>` : ''}
+      ${p.runnerUp ? `<div class="small a mt2" style="--d:2.8s;opacity:.9">Á quân: ${esc(p.runnerUp)}</div>` : ''}
     </div>` });
 }
 
 // 22. Summary share card
 add({ id: 'summary', theme: 'ink', dur: 0, energy: 1, html: () => `
   <div class="content">
-    <div class="kicker a" style="--d:.1s;text-align:center">Your ${YEAR} Claude Wrapped</div>
-    <img class="cardimg mt1 pop" style="--d:.2s" id="cardImg" alt="Your Claude Wrapped summary card">
+    <div class="kicker a" style="--d:.1s;text-align:center">${BRAND} ${YEAR} của bạn</div>
+    <img class="cardimg mt1 pop" style="--d:.2s" id="cardImg" alt="Thẻ tóm tắt ${BRAND} của bạn">
     <div class="swatches" id="swatches"></div>
-    <div class="actions"><button id="saveBtn">Save image</button><button class="ghost" id="shareBtn">Share</button><button class="ghost" id="replayBtn">Replay</button></div>
-    ${D.coverage?.partial ? `<div class="foot" style="text-align:center;margin-top:2.4cqw">Your ${CH ? 'Claude Code ' : ''}history starts ${dateLong(D.coverage.codeFirstDay || D.coverage.firstDay)}. Claude Code clears old sessions after 30 days by default. Set "cleanupPeriodDays": 400 in ~/.claude/settings.json for a full Wrapped next year.</div>` : ''}
-    <div class="presented">Presented by <img src="${LOGO_DARK}" alt="AIS"></div>
-    <div class="unofficial">An unofficial fan project. Not affiliated with Anthropic or Spotify.</div>
+    <div class="actions"><button id="saveBtn">Lưu ảnh</button><button class="ghost" id="shareBtn">Chia sẻ</button><button class="ghost" id="replayBtn">Xem lại</button></div>
+    ${D.coverage?.partial ? `<div class="foot" style="text-align:center;margin-top:2.4cqw">Lịch sử ${esc(D.label || AG)} của bạn bắt đầu từ ${dateLong(D.coverage.codeFirstDay || D.coverage.firstDay)}.${D.id === 'claude' ? ' Mặc định Claude Code xóa phiên cũ sau 30 ngày. Đặt "cleanupPeriodDays": 400 trong ~/.claude/settings.json để có Wrapped đầy đủ năm sau.' : ''}</div>` : ''}
+    ${TOOLS.length > 1 ? `<div class="actions mt1"><button class="ghost" id="pickBtn">Chọn câu chuyện khác</button></div>` : ''}
+    <div class="unofficial">Dự án fan không chính thức, không liên kết với Anthropic, OpenAI, Google, OpenCode hay Spotify.<br>Phát triển từ github.com/nateherkai/claude-wrapped</div>
   </div>`,
   enter(el) { Card.mount(el); } });
 
 /* ============================== share card (canvas, 1080x1920) ============================== */
 const Card = (() => {
-  const THEMES = [
+  const THEMES = W ? W.card : [
     { name: 'orange', bg: '#E2653A', fg: '#161412', panel: '#161412', pfg: '#FFF6EA', ac: '#FFF6EA', logo: 'light' },
     { name: 'violet', bg: '#6C4BFF', fg: '#FFF8EE', panel: '#C8F43A', pfg: '#161412', ac: '#C8F43A', logo: 'dark' },
     { name: 'ink',    bg: '#161412', fg: '#F3EEE3', panel: '#E2653A', pfg: '#161412', ac: '#FFC53D', logo: 'dark' },
     { name: 'pink',   bg: '#FF7AB8', fg: '#161412', panel: '#161412', pfg: '#FF7AB8', ac: '#161412', logo: 'light' },
   ];
   let theme = 0, blob = null;
-  const imgs = {}; const load = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
   async function draw() {
     const th = THEMES[theme]; const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; const x = c.getContext('2d');
-    try { await document.fonts.load('800 100px "Bricolage Grotesque"'); await document.fonts.load('700 30px "JetBrains Mono"'); } catch {}
-    imgs.dark ||= await load(LOGO_DARK); imgs.light ||= await load(LOGO_LIGHT);
-    const F = (w, s, fam = 'Bricolage Grotesque') => `${w} ${s}px "${fam}", Arial, sans-serif`;
-    const M = (w, s) => F(w, s, 'JetBrains Mono');
+    const FD = W ? W.font : 'Bricolage Grotesque', FM = W ? W.mono : 'JetBrains Mono', FH = W && W.hand ? W.hand : FD;
+    try { await Promise.all([document.fonts.load(`800 100px "${FD}"`), document.fonts.load(`700 30px "${FM}"`), document.fonts.load(`400 60px "${FH}"`)]); } catch {}
+    const F = (w, s, fam = FD) => `${w} ${s}px "${fam}", Arial, sans-serif`;
+    const M = (w, s) => F(w, s, FM);
     const fit = (txt, w, max, min, weight = 800) => { let s = max; x.font = F(weight, s); while (s > min && x.measureText(txt).width > w) { s -= 2; x.font = F(weight, s); } return s; };
     const ell = (txt, w) => { if (x.measureText(txt).width <= w) return txt; while (txt.length > 1 && x.measureText(txt + '...').width > w) txt = txt.slice(0, -1); return txt + '...'; };
     x.fillStyle = th.bg; x.fillRect(0, 0, 1080, 1920);
+    cardDecor(x, th);
+    if (!W) {
     // decorative cut-paper shapes
     x.fillStyle = th.panel; x.globalAlpha = .9; x.beginPath(); x.arc(980, 170, 230, 0, Math.PI * 2); x.fill(); x.globalAlpha = 1;
-    x.fillStyle = th.ac; x.beginPath(); for (let i = 0; i <= 72; i++) { const a = i / 72 * Math.PI * 2, r = 70 + 16 * Math.sin(a * 6); x.lineTo(980 + r * Math.cos(a), 170 + r * Math.sin(a)); } x.fill();
+    x.fillStyle = th.ac; x.beginPath(); for (let i = 0; i <= 72; i++) { const a = i / 72 * Math.PI * 2, r = 70 + 16 * Math.sin(a * 6); x.lineTo(980 + r * Math.cos(a), 170 + r * Math.sin(a)); } x.fill(); }
     // header
-    x.fillStyle = th.fg; x.font = M(700, 30); x.fillText(`CLAUDE WRAPPED ${YEAR}`, 80, 120);
-    const nm = firstName ? `${firstName}'s year` : 'My year'; x.font = F(800, 96); x.fillText(ell(nm, 720), 80, 230);
-    x.font = F(800, 96); x.fillText('with Claude', 80, 322);
+    x.fillStyle = th.fg; x.font = M(700, 30); x.fillText(`${BRAND.toUpperCase()} ${YEAR}`, 80, 120);
+    const nm = firstName ? `Năm của ${firstName}` : 'Năm của tôi'; x.font = F(800, 96); x.fillText(ell(nm, W ? 640 : 720), 80, 230);
+    x.font = F(800, 96); x.fillText(D.id === 'all' ? 'cùng AI' : `cùng ${AG}`, 80, 322);
     // personality panel
     const p = D.personality || {};
-    x.fillStyle = th.panel; roundRect(x, 70, 380, 940, 330, 44); x.fill();
-    x.fillStyle = th.pfg; x.font = M(700, 26); x.fillText('MY CLAUDE PERSONALITY', 120, 450);
+    x.fillStyle = th.panel; roundRect(x, 70, 380, 940, 330, W ? 4 : 44); x.fill();
+    x.fillStyle = th.pfg; x.font = M(700, 26); x.fillText(`TÍNH CÁCH ${AG.toUpperCase()} CỦA TÔI`, 120, 450);
     const ps = fit(p.name || 'The Builder', 840, 120, 60); x.font = F(800, ps); x.fillText(p.name || 'The Builder', 120, 450 + ps + 10);
     { const lg = (p.legend || []).map(l => `${l.letter} ${l.word}`).join('  ·  '); let fs = 34; x.font = M(700, fs); while (fs > 18 && x.measureText(lg).width > 840) { fs -= 1; x.font = M(700, fs); } x.fillText(lg, 120, 668); }
     // two columns
     const colY = 790; const col = (title, items, cx) => { x.fillStyle = th.fg; x.font = M(700, 26); x.fillText(title, cx, colY);
       items.slice(0, 3).forEach((it, i) => { x.font = F(800, 46); x.fillText(`${i + 1}`, cx, colY + 80 + i * 74); x.font = F(700, 44); x.fillText(ell(it, 400), cx + 46, colY + 80 + i * 74); }); };
-    const genres = (D.useCases || []).filter(u => u.name !== 'Everything else').map(u => u.name);
-    if ((D.models || []).length) col('TOP MODELS', D.models.map(m => m.name), 80); else col('TOP GENRES', genres, 80);
+    const genres = (D.useCases || []).filter(u => u.name !== 'Everything else').map(u => gname(u.name));
+    if ((D.models || []).length) col('TOP MODEL', D.models.map(m => m.name), 80); else col('TOP THỂ LOẠI', genres, 80);
     const sk = (D.skills || []).length ? D.skills.map(s => '/' + s.name) : (D.slash || []).length ? D.slash.map(s => '/' + s.name) : (D.tools || []).map(t => t.name);
-    if (sk.length) col((D.skills || []).length || (D.slash || []).length ? 'TOP SKILLS' : 'TOP TOOLS', sk, 560);
-    else if (CH) col('IN THE CLAUDE APP', [plural(CH.conversations, 'chat'), plural(CH.artifacts, 'artifact'), plural(CH.projects, 'project')], 560);
+    if (sk.length) col((D.skills || []).length || (D.slash || []).length ? 'TOP SKILL' : 'TOP CÔNG CỤ', sk, 560);
+    else if (CH) col('TRONG APP CLAUDE', [plural(CH.conversations, 'cuộc chat'), plural(CH.artifacts, 'artifact'), plural(CH.projects, 'project')], 560);
     // stats grid
-    const stats = [[fmt(timeN), timeU + ' with Claude'], [fmt(T.prompts), 'prompts sent'], [fmt(T.activeDays), 'days active'],
-      D.value?.topPct != null ? [`Top ${D.value.topPct}%`, 'of Claude Code users'] : T.tokens ? [short(T.tokens), 'tokens'] : [fmt(T.chats || T.sessions), CH ? 'chats' : 'sessions']];
+    const stats = [[fmt(timeN), timeU + ' với ' + AG], [fmt(T.prompts), 'prompt đã gửi'], [fmt(T.activeDays), 'ngày hoạt động'],
+      D.value?.topPct != null ? [`Top ${D.value.topPct}%`, 'người dùng Claude Code'] : T.tokens ? [short(T.tokens), 'token'] : [fmt(T.chats || T.sessions), CH ? 'cuộc chat' : 'phiên']];
     stats.forEach(([v, l], i) => { const sx = 80 + (i % 2) * 480, sy = 1140 + Math.floor(i / 2) * 230;
-      x.fillStyle = th.fg; x.globalAlpha = .12; roundRect(x, sx - 10, sy - 10, 450, 200, 30); x.fill(); x.globalAlpha = 1;
+      x.fillStyle = th.fg; x.globalAlpha = .12; roundRect(x, sx - 10, sy - 10, 450, 200, W ? 4 : 30); x.fill(); x.globalAlpha = 1;
       const vs = fit(v, 400, 92, 44); x.font = F(800, vs); x.fillText(v, sx + 24, sy + 100); x.font = M(700, 26); x.fillText(l.toUpperCase(), sx + 24, sy + 160); });
     // top genre line
     const g = (D.useCases || []).find(u => u.name !== 'Everything else');
-    x.fillStyle = th.fg; x.font = M(700, 26); x.fillText('TOP GENRE', 80, 1655); x.font = F(800, 52); x.fillText(ell(g ? g.name : 'Building', 920), 80, 1718);
-    // footer: presented by AIS
+    x.fillStyle = th.fg; x.font = M(700, 26); x.fillText('THỂ LOẠI HÀNG ĐẦU', 80, 1655); x.font = F(800, 52); x.fillText(ell(g ? gname(g.name) : 'Xây dựng', 920), 80, 1718);
+    // footer: credit the original project
     x.globalAlpha = .25; x.fillRect(80, 1770, 920, 3); x.globalAlpha = 1;
-    x.font = M(700, 24); x.fillText('PRESENTED BY', 80, 1846);
-    const logo = th.logo === 'dark' ? imgs.dark : imgs.light; if (logo) { const h = 62, w = logo.width * h / logo.height; x.drawImage(logo, 300, 1802, w, h); }
-    x.textAlign = 'right'; x.font = M(700, 24); x.fillText('/claude-wrapped', 1000, 1846); x.textAlign = 'left';
+    x.font = M(700, 24); x.fillText('DỰ ÁN FAN KHÔNG CHÍNH THỨC', 80, 1846);
+    x.textAlign = 'right'; x.fillText('github.com/nateherkai/claude-wrapped', 1000, 1846); x.textAlign = 'left';
     return c;
+  }
+  // each world's furniture on the share card
+  function cardDecor(x, th) {
+    if (D.id === 'codex') {
+      x.strokeStyle = th.fg; x.globalAlpha = .14; x.lineWidth = 2;
+      for (let y = 160; y < 1760; y += 74) { x.beginPath(); x.moveTo(40, y); x.lineTo(1040, y); x.stroke(); }
+      x.globalAlpha = .3; x.beginPath(); x.moveTo(62, 40); x.lineTo(62, 1880); x.stroke(); x.globalAlpha = 1;
+      x.strokeStyle = th.ac; x.lineWidth = 7; x.beginPath(); x.arc(930, 170, 92, 0, Math.PI * 2); x.stroke();
+      x.fillStyle = th.ac; x.font = `800 64px "${W.font}", sans-serif`; x.textAlign = 'center'; x.fillText('1–0', 930, 192); x.textAlign = 'left';
+    } else if (D.id === 'antigravity') {
+      const band = 30; x.save(); x.beginPath(); x.rect(0, 0, 1080, 1920); x.rect(band, band, 1080 - 2 * band, 1920 - 2 * band); x.clip('evenodd');
+      for (let k = -1920; k < 1080 + 1920; k += 120) { [['#C8312B', 0], ['#24418F', 60]].forEach(([col, o]) => { x.fillStyle = col; x.beginPath(); x.moveTo(k + o, 0); x.lineTo(k + o + 36, 0); x.lineTo(k + o + 36 + 1920, 1920); x.lineTo(k + o + 1920, 1920); x.fill(); }); }
+      x.restore();
+      x.strokeStyle = th.fg; x.lineWidth = 4; x.globalAlpha = .7; x.beginPath(); x.arc(950, 160, 76, 0, Math.PI * 2); x.stroke(); x.beginPath(); x.arc(950, 160, 48, 0, Math.PI * 2); x.stroke();
+      x.font = `700 26px "${W.mono}", monospace`; x.fillStyle = th.fg; x.textAlign = 'center'; x.fillText(String(YEAR), 950, 170); x.textAlign = 'left';
+      for (let k = 0; k < 4; k++) { x.beginPath(); for (let X = 700; X <= 860; X += 4) x.lineTo(X, 125 + k * 20 + Math.sin(X / 14) * 6); x.stroke(); }
+      x.globalAlpha = 1;
+    } else if (D.id === 'opencode') {
+      x.globalAlpha = .09; x.fillStyle = '#000';
+      for (let y = 0; y < 1920; y += 6) x.fillRect(0, y, 1080, 2);
+      for (let X = 0; X < 1080; X += 6) x.fillRect(X, 0, 2, 1920);
+      x.globalAlpha = 1;
+      x.fillStyle = '#F0DFAE'; x.fillRect(850, 60, 170, 300);
+      x.fillStyle = '#4A3478'; x.font = `700 22px "${W.mono}", monospace`; x.fillText('HẠN TRẢ', 878, 100);
+      x.font = `800 30px "${W.font}", sans-serif`;
+      ACTIVE_DAYS.filter((_, k, a) => k % Math.max(1, Math.floor(a.length / 6)) === 0).slice(0, 6).forEach((k, j) => { x.save(); x.translate(935, 150 + j * 36); x.rotate(((j * 53) % 9 - 4) * Math.PI / 180); x.textAlign = 'center'; x.fillText(stampDate(k), 0, 0); x.restore(); });
+    }
   }
   function roundRect(x, X, Y, w, h, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); }
   async function render(el) { const c = await draw(); blob = await new Promise(r => c.toBlob(r, 'image/png')); const img = el.querySelector('#cardImg'); if (img.src) URL.revokeObjectURL(img.src); img.src = URL.createObjectURL(blob); }
@@ -731,11 +1120,12 @@ const Card = (() => {
       const sw = el.querySelector('#swatches');
       sw.innerHTML = THEMES.map((t, i) => `<button style="background:${t.bg}" class="${i === theme ? 'on' : ''}" data-i="${i}" aria-label="${t.name} theme"></button>`).join('');
       sw.querySelectorAll('button').forEach(b => b.onclick = e => { e.stopPropagation(); theme = +b.dataset.i; sw.querySelectorAll('button').forEach(z => z.classList.toggle('on', z === b)); render(el); Music.tap(); });
-      el.querySelector('#saveBtn').onclick = e => { e.stopPropagation(); if (!blob) return; const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `claude-wrapped-${YEAR}.png`; a.click(); };
-      el.querySelector('#shareBtn').onclick = async e => { e.stopPropagation(); if (!blob) return; const file = new File([blob], `claude-wrapped-${YEAR}.png`, { type: 'image/png' });
-        if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: `My ${YEAR} Claude Wrapped`, text: `My ${YEAR} Claude Wrapped. Make yours with /claude-wrapped` }); } catch {} }
+      el.querySelector('#saveBtn').onclick = e => { e.stopPropagation(); if (!blob) return; const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `${(D.id || 'claude')}-wrapped-${YEAR}.png`; a.click(); };
+      el.querySelector('#shareBtn').onclick = async e => { e.stopPropagation(); if (!blob) return; const file = new File([blob], `${(D.id || 'claude')}-wrapped-${YEAR}.png`, { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: `${BRAND} ${YEAR} của tôi`, text: `${BRAND} ${YEAR} của tôi.` }); } catch {} }
         else { el.querySelector('#saveBtn').click(); } };
       el.querySelector('#replayBtn').onclick = e => { e.stopPropagation(); Player.go(1); };
+      const pb = el.querySelector('#pickBtn'); if (pb) pb.onclick = e => { e.stopPropagation(); goPicker(); };
       render(el);
     },
   };
@@ -745,7 +1135,7 @@ const Card = (() => {
 const Player = (() => {
   const stage = $('#stage'), host = $('#slides'), barsEl = $('#bars');
   let idx = 0, t0 = 0, elapsed = 0, paused = false, raf = 0, holdTimer = 0, held = false, started = false, waitUntil = 0;
-  host.innerHTML = S.map((s, i) => `<section class="slide" data-i="${i}" style="background:${P[s.theme].bg};color:${P[s.theme].fg}">${s.html()}</section>`).join('');
+  host.innerHTML = S.map((s, i) => `<section class="slide s-${s.id} t-${s.theme}" data-i="${i}" style="background:${P[s.theme].bg};color:${P[s.theme].fg};--bg:${P[s.theme].bg};--fg:${P[s.theme].fg};--ac:${P[s.theme].ac}">${decor(s, i, S.length)}${s.html()}</section>`).join('');
   barsEl.innerHTML = S.map(() => '<div class="bar"><i></i></div>').join('');
   const slides = [...host.children], fills = [...barsEl.querySelectorAll('i')];
 
@@ -820,6 +1210,7 @@ const Player = (() => {
   raf = requestAnimationFrame(loop);
   return { go: i => { if (!started) begin(); show(i); }, resumeAfter: ms => { waitUntil = performance.now() + ms; }, get idx() { return idx; }, count: S.length };
 })();
+}
 </script>
 </body>
 </html>
