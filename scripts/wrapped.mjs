@@ -311,7 +311,7 @@ function summarize(src) {
     const p = (projMap[name] ||= { name, minutes: 0, sessions: 0, prompts: 0 });
     p.minutes += s.activeMin; p.sessions++; p.prompts += s.prompts;
   }
-  const projects = Object.values(projMap).sort((a, b) => b.minutes - a.minutes || b.prompts - a.prompts);
+  const projects = Object.values(projMap).filter(p => p.name !== 'unknown').sort((a, b) => b.minutes - a.minutes || b.prompts - a.prompts);
   const caseMap = {};
   for (const s of sessionsMain) { const c = (caseMap[s.cat] ||= { name: s.cat, sessions: 0, prompts: 0 }); c.sessions++; c.prompts += s.prompts; }
   const caseTotal = sessionsMain.reduce((a, s) => a + s.prompts, 0) || 1;
@@ -381,17 +381,17 @@ function summarize(src) {
   ];
   const persona = ARCHETYPES.reduce((b, a) => (a.score > b.score ? a : b));
   const runnerUp = ARCHETYPES.filter(a => a !== persona).reduce((b, a) => (a.score > b.score ? a : b));
-  const meanHour = A.hours.reduce((a, n, h) => a + n * h, 0) / hoursTotal;
+  const peakH = A.hours.indexOf(Math.max(...A.hours));
   const code = [
     traits.build >= 0.3 ? 'B' : 'R',
     (A.subagentsSpawned || 0) / sessionsN >= 0.5 ? 'D' : 'S',
-    traits.night > traits.early || meanHour >= 15 ? 'O' : 'L',
+    peakH >= 18 || peakH < 4 ? 'O' : 'L',
     medianSession >= 20 ? 'M' : 'Q',
   ].join('');
   const codeLegend = {
     B: ['Xây dựng', 'Bạn viết nhiều hơn đọc.'], R: ['Đọc hiểu', 'Bạn tìm hiểu trước khi động vào.'],
     D: ['Giao việc', 'Bạn giao việc cho subagent.'], S: ['Solo', 'Bạn và Claude, một kèm một.'],
-    O: ['Cú đêm', 'Bạn sung nhất về khuya.'], L: ['Chim sớm', 'Bạn sung nhất buổi sáng.'],
+    O: ['Cú đêm', 'Bạn sung nhất về khuya.'], L: peakH < 10 ? ['Chim sớm', 'Bạn sung nhất buổi sáng.'] : ['Ban ngày', 'Bạn sung nhất trong giờ hành chính.'],
     M: ['Marathon', 'Phiên dài và sâu.'], Q: ['Nhanh gọn', 'Phiên ngắn, gọn.'],
   };
 
