@@ -1,10 +1,12 @@
 ---
-name: claude-wrapped
-description: Use when someone says "claude wrapped", "/claude-wrapped", "my Claude Wrapped", "my year with Claude", "my year in Claude Code", or asks for a Spotify Wrapped style recap of how they used Claude. Reads the local Claude Code history on this computer (sessions, prompts, models, skills, tools, projects, hours), plus a claude.ai chat export if they give one, then builds a Wrapped-style story page with music, a guess-the-number quiz, a Claude personality, and a shareable 1080x1920 summary card, presented by AIS. Nothing is uploaded.
+name: ai-wrapped
+description: Use when someone says "ai wrapped", "/ai-wrapped", "claude wrapped", "my year with AI", or asks for a Spotify Wrapped style recap of how they used their AI coding agents. Reads local history from Claude Code, Codex, Antigravity, and OpenCode (whichever are installed), plus a claude.ai chat export if they give one, then builds a Vietnamese Wrapped-style story page per tool and one combined story, with music, a quiz, a personality, and a shareable 1080x1920 card. Nothing is uploaded.
 argument-hint: [path to claude.ai export zip] [--year 2026] [--name Alex]
 ---
 
-# Claude Wrapped
+# AI Wrapped
+
+Fork of nateherkai/claude-wrapped (MIT). The page opens on a picker: one story per detected tool (Claude Code, Codex, Antigravity, OpenCode) plus an "all tools" story. Each tool has its own visual world; UI copy is Vietnamese.
 
 One command turns a person's Claude history into a Spotify Wrapped style story: up to 23 full-screen slides with a soundtrack, then a share card they can save and post. Everything runs on their computer. No API key, no install, no upload.
 
@@ -35,12 +37,12 @@ It reads two sources:
    ```
 
    - Big histories take a minute or two (about 2 minutes for 30 GB). Run it in the background if your harness allows, and tell them it's scanning.
-   - `--no-open` skips opening the browser. `--out <dir>` changes where files go (default `~/claude-wrapped/`).
+   - `--no-open` skips opening the browser. `--out <dir>` changes where files go (default `~/ai-wrapped/`).
    - `--year 2025` builds an earlier year if their history reaches back that far.
    - If it exits saying there's no history, they've barely used Claude Code on this computer. If they mostly use the Claude app, walk them through the export: on claude.ai or Claude Desktop, Settings > Privacy > Export data. Anthropic emails a download link that expires after 24 hours and isn't available from the phone apps. On Team and Enterprise plans an owner may have to allow it. Then run again with `--chat`.
    - If it says it couldn't read the export, it still builds from the Claude Code logs when there are any. Tell them what failed.
 
-4. Read the JSON written next to the page (`claude-wrapped-<year>.json`) and give them a short teaser, without spoiling the reveals: their hours, top model, and that a personality is waiting at the end. Then give the page path and tell them to turn the sound on and tap through.
+4. Read the JSON written next to the page (`ai-wrapped-<year>.json`) and give them a short teaser, without spoiling the reveals: their hours, top model, and that a personality is waiting at the end. Then give the page path and tell them to turn the sound on and tap through.
 
 5. If `coverage.partial` is true in the JSON, tell them in one line: Claude Code deletes sessions older than 30 days by default, so the Claude Code part of their Wrapped starts on `coverage.codeFirstDay`. Adding `"cleanupPeriodDays": 400` to `~/.claude/settings.json` keeps a full year for next time. Don't change their settings for them unless they ask. If they also use the Claude app, a chat export fills in the rest of the year, because claude.ai keeps chat history.
 
@@ -64,8 +66,8 @@ Controls: tap the right side to go forward, the left side to go back, press and 
 - `scripts/scan-worker.mjs`: parses Claude Code transcripts (models, tools, skills, slash commands, MCP, languages, use cases, receipts, active time).
 - `scripts/chat-export.mjs`: reads the claude.ai export (zip, folder, or `conversations.json`) into the same shape.
 - `scripts/common.mjs`: the scoring rules both readers share (genres, receipts, word counts).
-- `assets/template.html`: the story player, music engine, and share card. The data and the AIS logos are inlined into it, so the output is one self-contained HTML file.
-- `assets/ais-logo-on-*.png`: the AIS horizontal lockup for the "Presented by" footer. Never recolor it or add effects.
+- `scripts/codex.mjs`, `scripts/antigravity.mjs`, `scripts/opencode.mjs`: readers for `~/.codex/sessions`, `~/.gemini/antigravity/conversations/*.db`, and `~/.local/share/opencode/opencode.db`, returning the same shape as the Claude scan.
+- `assets/template.html`: the tool picker, story player, the per-tool visual worlds, music engine, and share card. The data is inlined into it, so the output is one self-contained HTML file.
 
 ## Estimates
 
